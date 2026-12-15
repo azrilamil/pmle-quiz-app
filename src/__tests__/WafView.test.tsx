@@ -3,71 +3,74 @@ import { render, screen, fireEvent } from '@testing-library/react';
 import WafView from '../components/WafView';
 
 describe('WafView', () => {
-  it('renders default pillar and switches between pillars', () => {
+  it('renders the 6 June 2026 official exam sections and switches between them', () => {
     render(<WafView />);
 
-    // Hero title
     expect(screen.getByText('PMLE Architecture & Decision Framework')).toBeTruthy();
 
-    // Default pillar is Low-Code & Effort Staircase
-    expect(screen.getByRole('heading', { level: 3, name: '1. Low-Code & Effort Staircase' })).toBeTruthy();
-    expect(screen.getByText(/Architecting low-code AI solutions using Pre-trained APIs/i)).toBeTruthy();
+    // Default pillar is Section 1: Low-Code AI (13%)
+    expect(screen.getByRole('heading', { level: 3, name: '1. Low-Code AI (13%)' })).toBeTruthy();
+    expect(screen.getByText(/Architecting low-code AI solutions/i)).toBeTruthy();
 
-    // Switch to another pillar: 2. GenAI, RAG & Model Garden
-    const genAiPillarBtn = screen.getByRole('button', { name: /2\. GenAI, RAG & Model Garden/i });
-    fireEvent.click(genAiPillarBtn);
+    // Switch to Section 4: Serving & Scaling Models (20%)
+    const servingBtn = screen.getByRole('button', { name: /4\. Serving & Scaling Models \(20%\)/i });
+    fireEvent.click(servingBtn);
+    expect(screen.getByRole('heading', { level: 3, name: '4. Serving & Scaling Models (20%)' })).toBeTruthy();
+    expect(screen.getByText(/Serving and scaling models \(~20% exam weight/i)).toBeTruthy();
 
-    expect(screen.getByRole('heading', { level: 3, name: '2. GenAI, RAG & Model Garden' })).toBeTruthy();
-    expect(screen.getByText(/Building production Generative AI systems using Gemini/i)).toBeTruthy();
+    // Switch to Section 6: Monitoring & AI Security (13%)
+    const monitorBtn = screen.getByRole('button', { name: /6\. Monitoring & AI Security \(13%\)/i });
+    fireEvent.click(monitorBtn);
+    expect(screen.getByRole('heading', { level: 3, name: '6. Monitoring & AI Security (13%)' })).toBeTruthy();
+    expect(screen.getByText(/Model Armor security/i)).toBeTruthy();
   });
 
-  it('toggles recommendation accordion items to expand and collapse', () => {
+  it('toggles individual recommendation accordions and Expand All / Collapse All', () => {
     render(<WafView />);
 
-    // Find the first recommendation area toggle button
-    const recButton = screen.getByRole('button', { name: /Pre-Trained APIs vs\. Document AI Processors/i });
+    const recButton = screen.getByRole('button', { name: /BigQuery ML & In-Warehouse GenAI/i });
     expect(recButton).toBeTruthy();
+    expect(screen.queryByText(/apache_beam\.ml\.inference\.RunInference/i)).toBeNull();
 
-    // Recommendation list is not visible initially
-    expect(screen.queryByText(/Use Cloud Vision API for general image labeling/i)).toBeNull();
-
-    // Click to expand
+    // Expand one item
     fireEvent.click(recButton);
-    expect(screen.getByText(/Use Cloud Vision API for general image labeling/i)).toBeTruthy();
+    expect(screen.getByText(/apache_beam\.ml\.inference\.RunInference/i)).toBeTruthy();
+    expect(screen.queryByText(/Coral Edge TPU/i)).toBeNull();
 
-    // Click again to collapse
-    fireEvent.click(recButton);
-    expect(screen.queryByText(/Use Cloud Vision API for general image labeling/i)).toBeNull();
+    // Expand All opens all remaining focus areas in the section
+    fireEvent.click(screen.getByRole('button', { name: 'Expand All' }));
+    expect(screen.getByText(/Coral Edge TPU/i)).toBeTruthy();
+    expect(screen.getByText(/Document AI \(Invoice, Form, Layout Parser/i)).toBeTruthy();
+
+    // Collapse All closes all focus areas in the section
+    fireEvent.click(screen.getByRole('button', { name: 'Collapse All' }));
+    expect(screen.queryByText(/Coral Edge TPU/i)).toBeNull();
+    expect(screen.queryByText(/apache_beam\.ml\.inference\.RunInference/i)).toBeNull();
   });
 
-  it('switches between The 6 Pillars, Core Principles, and Perspectives subtabs', () => {
+  it('switches between The 6 Pillars, Core Principles, and all 3 Perspectives subtabs', () => {
     render(<WafView />);
 
-    // Switch to Core Principles
-    const principlesTabBtn = screen.getByRole('button', { name: 'Core Principles' });
-    fireEvent.click(principlesTabBtn);
-
+    // Core Principles
+    fireEvent.click(screen.getByRole('button', { name: 'Core Principles' }));
     expect(screen.getByRole('heading', { level: 3, name: 'Eliminate Training-Serving Skew by Design' })).toBeTruthy();
-    expect(screen.getByText(/Embed SQL feature transformations inside the BigQuery ML TRANSFORM clause/i)).toBeTruthy();
+    expect(screen.getByText(/BigQuery ML TRANSFORM clause/i)).toBeTruthy();
 
-    // Switch to Perspectives
-    const perspectivesTabBtn = screen.getByRole('button', { name: 'Perspectives' });
-    fireEvent.click(perspectivesTabBtn);
-
+    // Perspectives (all 3 panels)
+    fireEvent.click(screen.getByRole('button', { name: 'Perspectives' }));
     expect(screen.getByRole('heading', { level: 3, name: 'High-Yield Exam Diagnostic Lookup' })).toBeTruthy();
     expect(screen.getByText(/High Training Accuracy/i)).toBeTruthy();
 
-    // Click another perspective in Perspectives subtab
-    const responsibleAiBtn = screen.getByRole('button', { name: /Responsible AI, Fairness & Lineage/i });
-    fireEvent.click(responsibleAiBtn);
+    fireEvent.click(screen.getByRole('button', { name: /GenAI & June 2026 Service Bridge/i }));
+    expect(screen.getByRole('heading', { level: 3, name: 'GenAI & June 2026 Service Bridge' })).toBeTruthy();
+    expect(screen.getByText(/DeepSeek-V3\.2/i)).toBeTruthy();
 
-    expect(screen.getByRole('heading', { level: 3, name: 'Responsible AI, Fairness & Lineage' })).toBeTruthy();
-    expect(screen.getByText(/Subgroup Slicing/i)).toBeTruthy();
+    fireEvent.click(screen.getByRole('button', { name: /Responsible AI, Fairness & Governance/i }));
+    expect(screen.getByRole('heading', { level: 3, name: 'Responsible AI, Fairness & Governance' })).toBeTruthy();
+    expect(screen.getByText(/Subgroup Fairness Metrics/i)).toBeTruthy();
 
-    // Switch back to The 6 Pillars
-    const pillarsTabBtn = screen.getByRole('button', { name: 'The 6 Pillars' });
-    fireEvent.click(pillarsTabBtn);
-
+    // Back to The 6 Pillars
+    fireEvent.click(screen.getByRole('button', { name: 'The 6 Pillars' }));
     expect(screen.getByText('Focus Areas & Recommendations')).toBeTruthy();
   });
 });

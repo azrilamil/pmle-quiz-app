@@ -1,10 +1,24 @@
 import { useState } from 'react';
 import { corePrinciples, pillars, crossPillars } from '../data/wafData';
-import { Shield, Activity, DollarSign, Zap, Globe, Heart, Award, BookOpen, AlertCircle, Info, Layers, ChevronDown, ChevronUp } from 'lucide-react';
+import {
+  AlertCircle,
+  Award,
+  BookOpen,
+  ChevronDown,
+  ChevronUp,
+  Cpu,
+  Database,
+  GitBranch,
+  Info,
+  Layers,
+  Server,
+  ShieldCheck,
+  Sparkles,
+} from 'lucide-react';
 
 export default function WafView() {
   const [activeSubTab, setActiveSubTab] = useState<'pillars' | 'principles' | 'perspectives'>('pillars');
-  const [activePillarId, setActivePillarId] = useState<string>('effort-staircase');
+  const [activePillarId, setActivePillarId] = useState<string>(pillars[0].id);
   const [activePerspectiveId, setActivePerspectiveId] = useState<string>(crossPillars[0].id);
   const [expandedRecs, setExpandedRecs] = useState<Record<string, boolean>>({});
 
@@ -15,20 +29,35 @@ export default function WafView() {
   const activePillar = pillars.find((p) => p.id === activePillarId) || pillars[0];
   const activePerspective = crossPillars.find((cp) => cp.id === activePerspectiveId) || crossPillars[0];
 
+  const allActiveExpanded =
+    activePillar.focusAreas.length > 0 &&
+    activePillar.focusAreas.every((_, idx) => Boolean(expandedRecs[`${activePillar.id}-${idx}`]));
+
+  const toggleAllActiveRecs = () => {
+    const nextState = !allActiveExpanded;
+    setExpandedRecs((prev) => {
+      const updated = { ...prev };
+      activePillar.focusAreas.forEach((_, idx) => {
+        updated[`${activePillar.id}-${idx}`] = nextState;
+      });
+      return updated;
+    });
+  };
+
   const getPillarIcon = (id: string, size = 18) => {
     switch (id) {
-      case 'effort-staircase':
-        return <Activity size={size} color="var(--blue)" />;
-      case 'genai-rag-tuning':
-        return <Shield size={size} color="var(--purple)" />;
-      case 'feature-skew-prevention':
-        return <Globe size={size} color="var(--green)" />;
-      case 'distributed-training-tpu':
-        return <DollarSign size={size} color="var(--yellow)" />;
-      case 'mlops-kfp-tfx':
-        return <Zap size={size} color="var(--red)" />;
-      case 'monitoring-explainability':
-        return <Heart size={size} color="var(--text-muted)" />;
+      case 'section-1-low-code':
+        return <Sparkles size={size} color="var(--blue)" />;
+      case 'section-2-data-collab':
+        return <Database size={size} color="var(--green)" />;
+      case 'section-3-scaling-training':
+        return <Cpu size={size} color="var(--yellow)" />;
+      case 'section-4-serving-scaling':
+        return <Server size={size} color="var(--purple)" />;
+      case 'section-5-mlops-pipelines':
+        return <GitBranch size={size} color="var(--red)" />;
+      case 'section-6-monitoring-security':
+        return <ShieldCheck size={size} color="var(--light-blue)" />;
       default:
         return <Award size={size} />;
     }
@@ -43,7 +72,7 @@ export default function WafView() {
           <span>PMLE Architecture & Decision Framework</span>
         </h2>
         <p style={{ margin: 0, fontSize: '0.92rem', color: 'var(--text-muted)' }}>
-          A structured set of ML architecture principles, service selection matrices, and cross-domain patterns for Google Cloud Professional Machine Learning Engineer (PR000269).
+          Aligned to the June 1, 2026 Google Cloud Professional Machine Learning Engineer (PR000269) exam guide: 6 official sections, core principles, and cross-domain decision guides.
         </p>
       </div>
 
@@ -120,10 +149,20 @@ export default function WafView() {
             </div>
 
             <div style={{ display: 'flex', flexDirection: 'column', gap: '0.65rem' }}>
-              <h4 style={{ fontSize: '1rem', margin: '0.25rem 0 0 0', display: 'flex', alignItems: 'center', gap: '0.45rem' }}>
-                <Info size={16} color="var(--blue)" />
-                <span>Focus Areas & Recommendations</span>
-              </h4>
+              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '0.75rem', flexWrap: 'wrap', marginTop: '0.25rem' }}>
+                <h4 style={{ fontSize: '1rem', margin: 0, display: 'flex', alignItems: 'center', gap: '0.45rem' }}>
+                  <Info size={16} color="var(--blue)" />
+                  <span>Focus Areas & Recommendations</span>
+                </h4>
+                <button
+                  type="button"
+                  className="utility-btn"
+                  onClick={toggleAllActiveRecs}
+                  style={{ fontSize: '0.78rem', padding: '0.3rem 0.65rem' }}
+                >
+                  {allActiveExpanded ? 'Collapse All' : 'Expand All'}
+                </button>
+              </div>
 
               {activePillar.focusAreas.map((area, idx) => {
                 const recKey = `${activePillar.id}-${idx}`;
@@ -141,6 +180,7 @@ export default function WafView() {
                     <button
                       type="button"
                       onClick={() => toggleRec(recKey)}
+                      aria-expanded={isExpanded}
                       style={{
                         width: '100%',
                         textAlign: 'left',
