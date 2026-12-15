@@ -1,0 +1,20 @@
+{
+  "keyPoints": [
+    "Deterministic Encryption (CryptoDeterministicConfig): Replaces sensitive identifiers with a deterministic cryptographic token so referential integrity and table joins across BigQuery datasets continue to work.",
+    "Format-Preserving Encryption (FPE): Encrypts sensitive strings (such as 16-digit card numbers or SSNs) while preserving the exact character set and length required by legacy schemas.",
+    "Redaction & Character Masking: Strips or masks free-text PII (names, phone numbers, medical record numbers) inside unstructured clinical notes or chat logs before LLM fine-tuning.",
+    "Bucketing & K-Anonymity / L-Diversity: Generalizes quasi-identifiers (such as age or salary ranges) and measures re-identification risk on structured datasets."
+  ],
+  "scenarios": [
+    {
+      "scenario": "A financial institution must de-identify customer national IDs across three BigQuery tables while still allowing data scientists to join customer records across those tables for feature engineering.",
+      "solution": "Apply Sensitive Data Protection (Cloud DLP) Deterministic Encryption using a shared Cloud KMS-wrapped cryptographic key across the join columns."
+    }
+  ],
+  "commands": [
+    {
+      "description": "Inspect a BigQuery table for PII using Sensitive Data Protection",
+      "command": "gcloud alpha dlp datasources bigquery inspect project_id.dataset.table \\\n  --info-types=EMAIL_ADDRESS,PHONE_NUMBER,PERSON_NAME"
+    }
+  ]
+}

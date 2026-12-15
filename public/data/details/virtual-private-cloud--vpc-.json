@@ -1,0 +1,14 @@
+{
+  "keyPoints": [
+    "VPC networks provide private networking for VMs, GKE, Workbench and private Agent Platform endpoints.",
+    "Private Service Connect and private services access reach Google-managed services privately.",
+    "PMLE relevance: supporting; appears in private endpoint and secure notebook questions."
+  ],
+  "scenarios": [
+    {
+      "scenario": "Inference traffic must never traverse the public internet.",
+      "solution": "Deploy a private endpoint reached over Private Service Connect from the VPC."
+    }
+  ],
+  "commands": []
+}

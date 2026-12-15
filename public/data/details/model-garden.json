@@ -1,0 +1,19 @@
+{
+  "keyPoints": [
+    "Model Garden is the catalog of Google first-party models (Gemini, Imagen, Veo, Chirp, Gemma 3), partner models, and open-weight models (such as DeepSeek-V3.2).",
+    "Models are consumed three ways: managed APIs (Models as a Service, MaaS), one-click deployment of open-weight models to Agent Platform endpoints with optimized vLLM containers, or download and self-host on GKE.",
+    "Choose models on capability, context window, latency, cost per token, and regional availability; smaller models (Gemini Flash-Lite, Gemma 3) cut cost and latency.",
+    "Open-weight models such as Gemma 3 or DeepSeek-V3.2 can be tuned (for example with LoRA) and served with optimized vLLM containers when you need full control."
+  ],
+  "scenarios": [
+    {
+      "scenario": "A team needs an image generation model for marketing assets with no infrastructure to manage.",
+      "solution": "Call Imagen through Model Garden as a managed API (MaaS) rather than self-hosting an open diffusion model."
+    },
+    {
+      "scenario": "A regulated workload must run an open-weight model inside its own VPC with custom tuning.",
+      "solution": "Deploy the open-weight model (for example Gemma 3 or DeepSeek-V3.2) from Model Garden to an Agent Platform endpoint using vLLM or on GKE, and tune it with LoRA."
+    }
+  ],
+  "commands": []
+}

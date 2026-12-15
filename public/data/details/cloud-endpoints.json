@@ -1,0 +1,9 @@
+{
+  "keyPoints": [
+    "An API management tool designed to secure, monitor, and configure distributed HTTP, gRPC, and OpenAPI endpoints.",
+    "API management for services you run; Agent Platform endpoints for model serving are a different product.",
+    "PMLE exam relevance: low. On the PMLE exam, CI/CD questions center on Cloud Build, Artifact Registry and Agent Platform Pipelines rather than this service."
+  ],
+  "scenarios": [],
+  "commands": []
+}

@@ -1,0 +1,8 @@
+{
+  "keyPoints": [
+    "An API connection manager that establishes secure Git proxies and private network access between GCP services and repositories.",
+    "PMLE exam relevance: low. On the PMLE exam, CI/CD questions center on Cloud Build, Artifact Registry and Agent Platform Pipelines rather than this service."
+  ],
+  "scenarios": [],
+  "commands": []
+}

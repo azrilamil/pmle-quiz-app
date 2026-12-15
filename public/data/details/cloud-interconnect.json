@@ -1,0 +1,8 @@
+{
+  "keyPoints": [
+    "Dedicated, enterprise-grade physical fiber connections between external core networks and Google Cloud data centers.",
+    "PMLE exam relevance: low. On the PMLE exam, networking appears as supporting infrastructure: private endpoints over Private Service Connect, VPC Service Controls perimeters and private access to training data."
+  ],
+  "scenarios": [],
+  "commands": []
+}

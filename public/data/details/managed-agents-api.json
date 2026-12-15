@@ -1,0 +1,9 @@
+{
+  "keyPoints": [
+    "A configuration-driven, REST-first API designed for deploying and running autonomous agents within a fully managed sandbox.",
+    "Runs and manages agents through an API; agent deployment is outside the PMLE guide.",
+    "PMLE exam relevance: low. Agent-building services (sessions, memory, gateways, agent catalogs) are outside the June 2026 PMLE guide, which has no agent-building objective. Know the name, not the details."
+  ],
+  "scenarios": [],
+  "commands": []
+}

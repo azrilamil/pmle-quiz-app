@@ -1,0 +1,24 @@
+{
+  "keyPoints": [
+    "IAM controls access with roles on resources; follow least privilege with dedicated service accounts per workload.",
+    "Common ML roles: roles/aiplatform.user (Agent Platform User), roles/bigquery.dataViewer and roles/bigquery.jobUser, roles/storage.objectViewer.",
+    "Custom training, pipelines and endpoints run as service accounts you choose; grant only the data access each needs.",
+    "Avoid service account keys; use Workload Identity Federation or attached service accounts."
+  ],
+  "scenarios": [
+    {
+      "scenario": "A pipeline needs to read one BigQuery dataset and write models to Agent Platform.",
+      "solution": "Run it as a dedicated service account with dataset-level BigQuery read, jobUser and Agent Platform User roles."
+    },
+    {
+      "scenario": "A data scientist should run experiments but not deploy to production endpoints.",
+      "solution": "Grant roles in a development project only and restrict production deployment to a CI service account."
+    }
+  ],
+  "commands": [
+    {
+      "description": "Grant Agent Platform User to a service account",
+      "command": "gcloud projects add-iam-policy-binding PROJECT_ID \\\n  --member=serviceAccount:pipeline@PROJECT_ID.iam.gserviceaccount.com \\\n  --role=roles/aiplatform.user"
+    }
+  ]
+}

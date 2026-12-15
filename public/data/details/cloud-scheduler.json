@@ -1,0 +1,19 @@
+{
+  "keyPoints": [
+    "Cloud Scheduler is a managed cron service that calls HTTP endpoints, Pub/Sub topics or App Engine on a schedule.",
+    "Common pattern: schedule a Cloud Run function or Workflow that submits a pipeline run; Agent Platform Pipelines also has its own scheduler API.",
+    "Use event triggers (Eventarc) instead when retraining must follow data arrival rather than a clock."
+  ],
+  "scenarios": [
+    {
+      "scenario": "A model must retrain every Monday at 03:00.",
+      "solution": "Use a pipeline schedule in Agent Platform Pipelines, or Cloud Scheduler calling a function that submits the run."
+    }
+  ],
+  "commands": [
+    {
+      "description": "Create a weekly HTTP job",
+      "command": "gcloud scheduler jobs create http weekly-retrain \\\n  --location=us-central1 \\\n  --schedule=\"0 3 * * 1\" \\\n  --uri=https://REGION-PROJECT_ID.cloudfunctions.net/start-pipeline \\\n  --oidc-service-account-email=scheduler@PROJECT_ID.iam.gserviceaccount.com"
+    }
+  ]
+}

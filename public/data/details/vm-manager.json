@@ -1,0 +1,8 @@
+{
+  "keyPoints": [
+    "A suite of automated patch management, software compliance, and OS configuration tools designed to govern virtual machine fleets.",
+    "PMLE exam relevance: low. On the PMLE exam, compute questions center on Agent Platform training and endpoints, GKE, Cloud Run and the choice between CPUs, GPUs and TPUs rather than this service."
+  ],
+  "scenarios": [],
+  "commands": []
+}

@@ -1,0 +1,8 @@
+{
+  "keyPoints": [
+    "A suite of translation and execution tools designed to speed up migration from legacy database architectures to BigQuery.",
+    "PMLE exam relevance: low. On the PMLE exam, data questions center on BigQuery, Dataflow, Cloud Storage, Pub/Sub and Agent Platform Feature Store rather than this service."
+  ],
+  "scenarios": [],
+  "commands": []
+}

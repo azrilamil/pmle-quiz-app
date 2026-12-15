@@ -1,0 +1,8 @@
+{
+  "keyPoints": [
+    "A centralized notification panel that displays security vulnerability alerts and administrative warnings.",
+    "PMLE exam relevance: low. On the PMLE exam, security and operations questions usually involve IAM least privilege, VPC Service Controls, CMEK, Sensitive Data Protection, Model Armor, Cloud Logging and Cloud Monitoring."
+  ],
+  "scenarios": [],
+  "commands": []
+}

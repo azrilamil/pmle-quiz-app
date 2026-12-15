@@ -1,0 +1,24 @@
+{
+  "keyPoints": [
+    "Centralizes engineered features across teams so batch training and real-time online inference read from a single governed feature definition.",
+    "Prevents time-travel target leakage during offline training dataset generation by performing point-in-time historical lookups matching each training instance's exact event timestamp.",
+    "Supports two online serving modes: Bigtable Online Serving (high write throughput) and Optimized Online Serving (ultra-low latency and built-in vector similarity retrieval).",
+    "Tracks feature distribution anomalies and drift over time via integrated monitoring."
+  ],
+  "scenarios": [
+    {
+      "scenario": "A fraud model achieves 99% accuracy offline after joining historical features, but drops to 61% in production because future feature updates leaked into past training labels.",
+      "solution": "Keep timestamped feature values in the BigQuery offline store of Agent Platform Feature Store and build the training dataset with point-in-time lookups with entity IDs and historical event timestamps."
+    },
+    {
+      "scenario": "A real-time checkout endpoint must combine 30-day BigQuery historical spend with 5-minute streaming velocity counts in under 25ms.",
+      "solution": "Sync batch features from BigQuery and write streaming features from Dataflow into Agent Platform Feature Store online serving for low-latency retrieval at inference time."
+    }
+  ],
+  "commands": [
+    {
+      "description": "List feature views in a feature online store (REST)",
+      "command": "curl -H \"Authorization: Bearer $(gcloud auth print-access-token)\" \\\n  \"https://us-central1-aiplatform.googleapis.com/v1/projects/PROJECT_ID/locations/us-central1/featureOnlineStores/prod-online-store/featureViews\""
+    }
+  ]
+}

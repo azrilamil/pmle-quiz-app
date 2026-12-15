@@ -1,0 +1,44 @@
+{
+  "keyPoints": [
+    "Centralized cloud service to generate, rotate, and manage cryptographic keys for encrypting data.",
+    "Supports symmetric, asymmetric, and signing key rings matching various security patterns.",
+    "Customer-Managed Encryption Keys (CMEK) integrate with GCS, BigQuery, and compute disks to manage data locks.",
+    "Cloud HSM provides FIPS 140-2 Level 3 validated physical security modules protecting key lifecycle events.",
+    "Cloud EKM delegates key protection to on-premises key management servers outside Google Cloud.",
+    "Key versions cannot be deleted immediately; they are scheduled for destruction (30 days by default, configurable) and can be restored during that period.",
+    "Allows configuring automatic key rotation schedules to generate new key versions on specified cycles.",
+    "Access control is managed at the key ring or key level using specific IAM decrypt/encrypt roles.",
+    "Logs all encryption and decryption operations to Cloud Audit Logs for compliance reviews.",
+    "Integrates with external identity providers to authorize key operations dynamically.",
+    "Supports importing on-premises cryptographic keys into Cloud KMS to maintain schema configurations.",
+    "Provides high-performance encryption operations directly inside regional Google locations.",
+    "Asymmetric keys support public-key encryption and digital signature verification.",
+    "Allows disabling key versions to instantly lock down encrypted storage buckets or disks.",
+    "Designed to comply with HIPAA, PCI-DSS, FedRAMP, and GDPR security standards.",
+    "Supports key rings to organize keys logically by department, location, or environment.",
+    "Provides client libraries and a REST API to perform cryptographic functions programmatically.",
+    "Supports symmetric keys for envelope encryption, encrypting local keys with a KMS root key.",
+    "Saves operational overheads compared to maintaining on-premises HSM hardware nodes.",
+    "Key usage is billed per active key version per month, plus cryptographic transaction volumes."
+  ],
+  "scenarios": [
+    {
+      "scenario": "A regulatory compliance audit mandates that all medical scan backups in GCS be encrypted using keys managed in an on-premises datacenter.",
+      "solution": "Configure GCS CMEK, linking it to a Cloud KMS key integrated with Cloud EKM pointing to the on-premises HSM."
+    },
+    {
+      "scenario": "A security incident occurs, and a database administrator needs to instantly revoke all read access to encrypted database tables.",
+      "solution": "Disable the active version of the Customer-Managed Encryption Key in Cloud KMS, instantly blocking decryption operations."
+    }
+  ],
+  "commands": [
+    {
+      "description": "Create a key ring inside a specified regional location",
+      "command": "gcloud kms keyrings create prod-keyring --location=us-central1"
+    },
+    {
+      "description": "Provision a symmetric encryption key inside the key ring",
+      "command": "gcloud kms keys create app-key \\\n  --keyring=prod-keyring \\\n  --location=us-central1 \\\n  --purpose=encryption"
+    }
+  ]
+}

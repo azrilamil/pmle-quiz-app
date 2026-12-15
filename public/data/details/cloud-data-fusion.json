@@ -1,0 +1,14 @@
+{
+  "keyPoints": [
+    "Cloud Data Fusion is a visual, code-free ETL service based on CDAP.",
+    "Fits teams that prefer a GUI for data integration; Dataflow or BigQuery SQL are more common in ML answers.",
+    "PMLE exam relevance: low; Dataflow, Dataproc, or BigQuery SQL are preferred for ML pipelines."
+  ],
+  "scenarios": [
+    {
+      "scenario": "Analysts without coding skills must build ingestion pipelines.",
+      "solution": "Use Cloud Data Fusion's visual pipelines."
+    }
+  ],
+  "commands": []
+}

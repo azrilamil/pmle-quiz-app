@@ -1,0 +1,19 @@
+{
+  "keyPoints": [
+    "Pub/Sub is serverless global messaging for event ingestion and decoupling.",
+    "Feeds streaming pipelines (Dataflow), BigQuery subscriptions and push to Cloud Run.",
+    "Used to trigger retraining or alerting from Model Monitoring and Cloud Monitoring notifications."
+  ],
+  "scenarios": [
+    {
+      "scenario": "Clickstream events must reach a streaming feature pipeline reliably.",
+      "solution": "Publish events to Pub/Sub and consume them with Dataflow."
+    }
+  ],
+  "commands": [
+    {
+      "description": "Create a topic and a subscription",
+      "command": "gcloud pubsub topics create clicks\ngcloud pubsub subscriptions create clicks-dataflow --topic=clicks"
+    }
+  ]
+}

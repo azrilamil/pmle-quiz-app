@@ -1,0 +1,8 @@
+{
+  "keyPoints": [
+    "A web-based administrative environment featuring a pre-provisioned command line terminal, SDKs, and a built-in code editor.",
+    "PMLE exam relevance: low. On the PMLE exam, CI/CD questions center on Cloud Build, Artifact Registry and Agent Platform Pipelines rather than this service."
+  ],
+  "scenarios": [],
+  "commands": []
+}

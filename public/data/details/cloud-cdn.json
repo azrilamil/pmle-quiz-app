@@ -1,0 +1,8 @@
+{
+  "keyPoints": [
+    "A low-latency content delivery network designed to cache static assets and web applications at edge points of presence.",
+    "PMLE exam relevance: low. On the PMLE exam, networking appears as supporting infrastructure: private endpoints over Private Service Connect, VPC Service Controls perimeters and private access to training data."
+  ],
+  "scenarios": [],
+  "commands": []
+}

@@ -1,0 +1,8 @@
+{
+  "keyPoints": [
+    "An encryption interface that allows GCP to use cryptographic keys hosted outside of Google's network.",
+    "PMLE exam relevance: low. On the PMLE exam, security and operations questions usually involve IAM least privilege, VPC Service Controls, CMEK, Sensitive Data Protection, Model Armor, Cloud Logging and Cloud Monitoring."
+  ],
+  "scenarios": [],
+  "commands": []
+}

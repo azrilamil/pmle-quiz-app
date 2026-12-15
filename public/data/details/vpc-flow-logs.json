@@ -1,0 +1,8 @@
+{
+  "keyPoints": [
+    "Detailed network event logs that record IP traffic flows passing through virtual network interfaces.",
+    "PMLE exam relevance: low. On the PMLE exam, networking appears as supporting infrastructure: private endpoints over Private Service Connect, VPC Service Controls perimeters and private access to training data."
+  ],
+  "scenarios": [],
+  "commands": []
+}

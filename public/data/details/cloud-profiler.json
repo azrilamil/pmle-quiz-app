@@ -1,0 +1,8 @@
+{
+  "keyPoints": [
+    "A low-overhead profiling tool that continually analyzes CPU and memory consumption across production codebases.",
+    "PMLE exam relevance: low. On the PMLE exam, security and operations questions usually involve IAM least privilege, VPC Service Controls, CMEK, Sensitive Data Protection, Model Armor, Cloud Logging and Cloud Monitoring."
+  ],
+  "scenarios": [],
+  "commands": []
+}

@@ -1,0 +1,14 @@
+{
+  "keyPoints": [
+    "BigQuery lakehouse capabilities (BigLake, Apache Iceberg tables, object tables) query open-format data in Cloud Storage with BigQuery governance.",
+    "Object tables let BigQuery ML and Gemini functions process unstructured files such as images and PDFs.",
+    "PMLE relevance: medium for data preparation questions."
+  ],
+  "scenarios": [
+    {
+      "scenario": "Images in Cloud Storage must be classified with SQL.",
+      "solution": "Create a BigQuery object table and call a remote model with AI functions over it."
+    }
+  ],
+  "commands": []
+}

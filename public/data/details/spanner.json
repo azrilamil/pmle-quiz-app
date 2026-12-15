@@ -1,0 +1,44 @@
+{
+  "keyPoints": [
+    "Relational database providing global transactional consistency, horizontal write scaling, and SQL compatibility.",
+    "Paxos-based consensus engine replicates writes synchronously across multi-region configurations, ensuring 99.999% availability.",
+    "TrueTime API uses synchronized GPS receivers and atomic clocks to order transactions globally without read locks.",
+    "Primary keys must be designed carefully to avoid auto-incrementing integers, which cluster writes onto a single node hotspot.",
+    "Spanner Graph allows running complex open-source graph queries directly over relational schemas.",
+    "Scales database compute capacity (nodes/processing units) and storage independently without operational downtime.",
+    "Supports online DDL schema changes, allowing table additions or indexing to run while the database is live.",
+    "Provides Point-in-Time Recovery (PITR) to restore database states down to the exact microsecond.",
+    "Allows storing related tables hierarchically using Interleaved Tables, co-locating child rows physically near parent rows.",
+    "Data is encrypted automatically at rest, supporting Customer-Managed Encryption Keys (CMEK) via KMS.",
+    "Fine-Grained Access Control limits user database access to specific tables, views, or rows using IAM privileges.",
+    "Provides query execution plan visualizations to analyze index usage and tune query performance.",
+    "Allows running read-only transactions without locking, maintaining high read throughput during massive write loads.",
+    "Offers PostgreSQL compatibility dialect, allowing teams to migrate Postgres schemas with minimal changes.",
+    "Features Spanner Data Boost, letting analytical queries run on independent resources without affecting transactional instances.",
+    "Requires no failover management, as replication, failover, and balancing are handled natively by the platform.",
+    "Billed based on node count (or fractional processing units), storage size, and outbound network traffic.",
+    "Integrates with Datastream to capture relational updates and stream them into BigQuery.",
+    "Supports generated columns and check constraints to enforce business rules inside database tables.",
+    "Ideal for global financial books, inventory tracking, and payment processing systems requiring high consistency."
+  ],
+  "scenarios": [
+    {
+      "scenario": "A global credit card processor requires a transactional database that scales writes horizontally, guarantees SQL ACID compliance, and guarantees 99.999% availability.",
+      "solution": "Deploy the transaction ledger on Cloud Spanner in a multi-regional configuration."
+    },
+    {
+      "scenario": "A database architect notices Spanner write operations are bottlenecked because the primary key is a sequential timestamp column.",
+      "solution": "Refactor the table primary key to use a hashed UUID or apply a bit-reverse function to the sequence to distribute writes."
+    }
+  ],
+  "commands": [
+    {
+      "description": "Create a regional Cloud Spanner instance with 1 node configuration",
+      "command": "gcloud spanner instances create prod-spanner \\\n  --config=regional-us-central1 \\\n  --nodes=1 \\\n  --description=\"Prod Spanner Database\""
+    },
+    {
+      "description": "Create a database inside the Spanner instance",
+      "command": "gcloud spanner databases create orders-db \\\n  --instance=prod-spanner"
+    }
+  ]
+}

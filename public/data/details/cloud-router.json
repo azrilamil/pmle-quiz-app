@@ -1,0 +1,8 @@
+{
+  "keyPoints": [
+    "A dynamic routing service that exchanges border gateway protocol (BGP) routing tables between GCP and customer endpoints.",
+    "PMLE exam relevance: low. On the PMLE exam, networking appears as supporting infrastructure: private endpoints over Private Service Connect, VPC Service Controls perimeters and private access to training data."
+  ],
+  "scenarios": [],
+  "commands": []
+}

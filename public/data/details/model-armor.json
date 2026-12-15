@@ -1,0 +1,24 @@
+{
+  "keyPoints": [
+    "Model Armor screens prompts and responses for prompt injection and jailbreak attempts, harmful content, malicious URLs and sensitive data (using Sensitive Data Protection).",
+    "Configured through templates with filter confidence thresholds, and works with any model, not only Gemini.",
+    "Complements Gemini safety filters (harm categories) and system instructions; the June 2026 guide names Model Armor, regex and safety filters for gen AI safety.",
+    "Findings can block, redact or just log, so you can start in inspect-only mode before enforcing."
+  ],
+  "scenarios": [
+    {
+      "scenario": "A public chatbot must block prompt injection attempts and stop customer card numbers from appearing in responses.",
+      "solution": "Create a Model Armor template with prompt injection and jailbreak detection plus Sensitive Data Protection, and screen both user prompts and model responses."
+    },
+    {
+      "scenario": "A team wants to measure how often harmful prompts occur before blocking anything.",
+      "solution": "Run Model Armor in inspect-only mode and review findings in Cloud Logging before enforcing."
+    }
+  ],
+  "commands": [
+    {
+      "description": "List Model Armor templates",
+      "command": "gcloud model-armor templates list --location=us-central1"
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "keyPoints": [
+    "A centralized control plane for securing, routing, and monitoring input-output traffic across multiple deployed agents.",
+    "Governs and secures traffic between agents and tools.",
+    "PMLE exam relevance: low. Agent-building services (sessions, memory, gateways, agent catalogs) are outside the June 2026 PMLE guide, which has no agent-building objective. Know the name, not the details."
+  ],
+  "scenarios": [],
+  "commands": []
+}

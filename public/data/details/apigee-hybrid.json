@@ -1,0 +1,8 @@
+{
+  "keyPoints": [
+    "A hybrid deployment model that places the API runtime gateway on-premises or in a customer's private Kubernetes clusters.",
+    "PMLE exam relevance: low. On the PMLE exam, CI/CD questions center on Cloud Build, Artifact Registry and Agent Platform Pipelines rather than this service."
+  ],
+  "scenarios": [],
+  "commands": []
+}

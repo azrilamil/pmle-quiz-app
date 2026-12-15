@@ -1,0 +1,19 @@
+{
+  "keyPoints": [
+    "Batch runs containerized or script jobs on Compute Engine VMs with queuing, retries and Spot support.",
+    "Useful for embarrassingly parallel preprocessing or batch scoring outside Agent Platform.",
+    "For model batch inference on registered models, prefer Agent Platform batch inference."
+  ],
+  "scenarios": [
+    {
+      "scenario": "Thousands of independent feature-extraction tasks must run cheaply overnight.",
+      "solution": "Submit a Batch job with task parallelism on Spot VMs."
+    }
+  ],
+  "commands": [
+    {
+      "description": "Submit a job",
+      "command": "gcloud batch jobs submit feature-extract --location=us-central1 --config=job.json"
+    }
+  ]
+}

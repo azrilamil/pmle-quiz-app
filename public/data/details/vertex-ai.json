@@ -1,0 +1,29 @@
+{
+  "keyPoints": [
+    "Agent Platform unifies training, Model Registry, online and batch inference, Pipelines, Feature Store, Model Monitoring and Explainable AI behind one API.",
+    "Custom training runs your container or a prebuilt container on managed CPUs, GPUs or TPUs; use reduction servers and multi-worker pools for distributed training.",
+    "Online inference deploys Model Registry versions to endpoints with autoscaling (min and max replicas) and traffic splitting for canary and A/B tests; batch inference reads from and writes to Cloud Storage or BigQuery.",
+    "Private endpoints (Private Service Connect) keep inference traffic off the public internet; dedicated endpoints suit large payloads and long requests.",
+    "Online prediction logging, Model Monitoring and Explainable AI attach to the same endpoints for skew, drift and attribution analysis."
+  ],
+  "scenarios": [
+    {
+      "scenario": "A new model version must receive 10% of live traffic while the current version keeps 90%.",
+      "solution": "Deploy the new version to the same endpoint and set the traffic split to 90/10, then shift traffic gradually after comparing metrics."
+    },
+    {
+      "scenario": "A low-traffic model shows 30 to 180 second latencies because replicas scale down between requests.",
+      "solution": "Set min-replica-count to 1 (or higher) so at least one replica stays warm, accepting the baseline cost."
+    }
+  ],
+  "commands": [
+    {
+      "description": "Create an endpoint",
+      "command": "gcloud ai endpoints create --region=us-central1 --display-name=churn-endpoint"
+    },
+    {
+      "description": "Deploy a registered model with autoscaling and a traffic split",
+      "command": "gcloud ai endpoints deploy-model ENDPOINT_ID \\\n  --region=us-central1 \\\n  --model=MODEL_ID \\\n  --display-name=churn-v2 \\\n  --machine-type=n1-standard-4 \\\n  --min-replica-count=1 \\\n  --max-replica-count=5 \\\n  --traffic-split=0=10,DEPLOYED_MODEL_ID_V1=90"
+    }
+  ]
+}

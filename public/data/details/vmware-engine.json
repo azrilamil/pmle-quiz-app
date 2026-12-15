@@ -1,0 +1,8 @@
+{
+  "keyPoints": [
+    "A highly secure bare-metal environment that allows organizations to run legacy VMware workloads on Google Cloud data centers.",
+    "PMLE exam relevance: low. On the PMLE exam, compute questions center on Agent Platform training and endpoints, GKE, Cloud Run and the choice between CPUs, GPUs and TPUs rather than this service."
+  ],
+  "scenarios": [],
+  "commands": []
+}

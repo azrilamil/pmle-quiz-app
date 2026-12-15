@@ -1,0 +1,44 @@
+{
+  "keyPoints": [
+    "Fully managed PostgreSQL-compatible relational database designed for demanding transactional and analytical workloads.",
+    "Decoupled log-structured storage system separates compute nodes from storage, accelerating writes and failover speeds.",
+    "Columnar Engine caches analytical query tables in memory, executing scans up to 100x faster than standard PostgreSQL.",
+    "Provides PostgreSQL compatibility with current major versions, supporting standard extensions, drivers, and frameworks.",
+    "AlloyDB Omni allows developers to download and run the high-performance engine inside containers on local machines.",
+    "Supports automatic horizontal scale-out of read replica pools to handle massive query concurrency.",
+    "Integrates with Agent Platform so SQL queries can call models for predictions and embeddings.",
+    "Provides an SLA of 99.99% for high-availability configurations, including automatic failover and node patching.",
+    "Leverages Intelligent Auto-Tuning to configure memory layouts, write paths, and vacuuming parameters dynamically.",
+    "Supports vector search with pgvector and ScaNN-based indexes for RAG applications.",
+    "Data storage scales automatically up to 64TB per cluster without manual provisioning actions.",
+    "Supports database snapshots and Point-in-Time Recovery (PITR) to safeguard transactional histories.",
+    "Requires database endpoints to be accessed via private IP addresses (VPC Peering/PSC) for security.",
+    "Allows configuring query pool sizes, compute vCPU limits, and cache sizes on a per-instance basis.",
+    "Uses a distributed write-ahead log (WAL) system to reduce transactional commit latencies.",
+    "Enables database monitoring and diagnostic dashboards directly inside the Google Cloud console.",
+    "Supports IAM authentication alongside traditional database username and password setups.",
+    "Integrates with Datastream to facilitate real-time CDC replication into analytical data warehouses.",
+    "Provides backup recovery verification checks to guarantee the integrity of cluster snapshots.",
+    "Pricing is calculated on database vCPU cores, memory capacity, active storage, and backup size."
+  ],
+  "scenarios": [
+    {
+      "scenario": "An enterprise wants to migrate a Postgres database to Google Cloud, requiring a 100% compatible engine that can accelerate reporting queries without manual indexing.",
+      "solution": "Migrate the database to AlloyDB for PostgreSQL, and configure the in-memory Columnar Engine to cache the reporting tables."
+    },
+    {
+      "scenario": "A development team wants to prototype pgvector searches locally on their laptops using the exact database engine they will use in production.",
+      "solution": "Deploy AlloyDB Omni locally inside a Docker container, configure the schema, and deploy standard SQL queries."
+    }
+  ],
+  "commands": [
+    {
+      "description": "Provision an AlloyDB cluster in us-central1 region",
+      "command": "gcloud alloydb clusters create prod-alloydb \\\n  --password=\"$(gcloud secrets versions access latest --secret=alloydb-admin)\" \\\n  --region=us-central1 \\\n  --network=prod-vpc"
+    },
+    {
+      "description": "Create a primary database instance inside the cluster with 4 vCPUs",
+      "command": "gcloud alloydb instances create prod-primary \\\n  --cluster=prod-alloydb \\\n  --instance-type=PRIMARY \\\n  --cpu-count=4 \\\n  --region=us-central1"
+    }
+  ]
+}

@@ -1,0 +1,8 @@
+{
+  "keyPoints": [
+    "A fully managed enterprise-grade storage service delivering NetApp ONTAP file systems natively in Google Cloud.",
+    "PMLE exam relevance: low. On the PMLE exam, storage questions usually involve Cloud Storage for datasets and artifacts, and occasionally high-throughput file systems for training."
+  ],
+  "scenarios": [],
+  "commands": []
+}

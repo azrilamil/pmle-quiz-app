@@ -1,0 +1,24 @@
+{
+  "keyPoints": [
+    "Sampled Shapley: Model-agnostic cooperative game-theory approximation; ideal for tabular data, XGBoost, Scikit-learn, and non-differentiable tree ensembles.",
+    "Integrated Gradients: Computes gradients along the path from a chosen baseline to the actual input; requires a differentiable neural network (TensorFlow or PyTorch) and excels on high-dimensional tabular, text, or image inputs.",
+    "XRAI (eXplanation with Ranked Area Integrals): Combines Integrated Gradients with over-segmentation (Felzenszwalb superpixels) to highlight contiguous regions of an image that drove a Computer Vision prediction.",
+    "Supports example-based explanations backed by Vector Search to return the closest training-set examples to a query instance."
+  ],
+  "scenarios": [
+    {
+      "scenario": "A bank regulator requires local per-feature contribution scores for every loan application declined by a custom XGBoost model.",
+      "solution": "Enable Agent Platform Explainable AI with Sampled Shapley on the endpoint."
+    },
+    {
+      "scenario": "Radiologists reviewing a retinal pathology classifier want contiguous anatomical lesion regions highlighted rather than noisy individual pixels.",
+      "solution": "Configure Agent Platform Explainable AI with the XRAI attribution method."
+    }
+  ],
+  "commands": [
+    {
+      "description": "Request online predictions with feature explanations from an Agent Platform endpoint",
+      "command": "gcloud ai endpoints explain ENDPOINT_ID \\\n  --region=us-central1 \\\n  --json-request=instances.json"
+    }
+  ]
+}

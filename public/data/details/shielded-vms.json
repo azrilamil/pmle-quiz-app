@@ -1,0 +1,8 @@
+{
+  "keyPoints": [
+    "Specialized virtual machines hardened with cryptographic verification, UEFI firmware, and a virtual Trusted Platform Module (vTPM).",
+    "PMLE exam relevance: low. On the PMLE exam, compute questions center on Agent Platform training and endpoints, GKE, Cloud Run and the choice between CPUs, GPUs and TPUs rather than this service."
+  ],
+  "scenarios": [],
+  "commands": []
+}

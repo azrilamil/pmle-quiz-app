@@ -1,0 +1,44 @@
+{
+  "keyPoints": [
+    "Serverless enterprise data warehouse designed to analyze petabytes of structured and semi-structured data.",
+    "Decoupled architecture separates storage billing from query execution slot billing, optimizing data center costs.",
+    "Table Partitioning divides tables by date/timestamp or integer ranges, limiting query data scan volumes.",
+    "Table Clustering groups data physically based on column values, accelerating filter and aggregation performance.",
+    "BI Engine caches dataset tables in memory automatically, providing sub-second dashboard rendering speeds.",
+    "BigQuery ML allows building, training, and running machine learning models using standard SQL expressions.",
+    "BigQuery Editions (Standard, Enterprise, Enterprise Plus) offer capacity-based slot pricing models for budget predictability.",
+    "Allows querying external data sources (GCS, Bigtable, Cloud SQL) without importing data using External Tables.",
+    "Supports Column-Level and Row-Level Security to restrict user visibility into sensitive tables.",
+    "Materialized Views cache query results dynamically, updating automatically as source tables ingest records.",
+    "Integrates with Agent Platform and Gemini through BigQuery ML remote models and AI functions in SQL.",
+    "Enables real-time data ingestion using streaming APIs, supporting millions of incoming rows per second.",
+    "Provides SQL dialect compatibility with standard ANSI SQL, including support for joins, subqueries, and window functions.",
+    "Information Schema views expose metadata, query execution costs, and user table histories.",
+    "Search Indexes accelerate keyword searches on string columns and nested JSON objects.",
+    "Enables data sharing across organization projects securely using Analytics Hub listings.",
+    "Supports time travel queries, letting users query deleted or modified tables from up to 7 days ago.",
+    "Maintains query results histories automatically in temporary cached tables for 24 hours at no cost.",
+    "Provides BigQuery Omni to query data stored across AWS S3 or Azure Blob without data egress costs.",
+    "Query billing is either on-demand per TiB scanned (6.25 USD per TiB in US multi-region at the time of writing) or capacity-based with Editions slot reservations."
+  ],
+  "scenarios": [
+    {
+      "scenario": "A retail chain has a multi-terabyte transaction log table. Analysts need to run queries on specific days without scanning historical records.",
+      "solution": "Configure table partitioning on the transaction_date column and require a partition filter on all analytical queries."
+    },
+    {
+      "scenario": "A financial reporting dashboard is slow and expensive because hundreds of users query the same tables simultaneously.",
+      "solution": "Enable BigQuery BI Engine to cache the tables in-memory, accelerating dashboard rendering and reducing slot consumption."
+    }
+  ],
+  "commands": [
+    {
+      "description": "Execute an ANSI-SQL query on a BigQuery table from the command line interface",
+      "command": "bq query --use_legacy_sql=false \\\n  'SELECT product_id, SUM(price) FROM `prod-proj.sales.transactions` WHERE date = \"2026-06-15\" GROUP BY product_id'"
+    },
+    {
+      "description": "Provision a new table with daily partition configuration",
+      "command": "bq mk --table --time_partitioning_type=DAY sales.partitioned_transactions"
+    }
+  ]
+}

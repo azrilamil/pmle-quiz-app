@@ -1,0 +1,8 @@
+{
+  "keyPoints": [
+    "A fully managed clustering service designed to scale in-memory cache data sets horizontally into multi-terabyte pools.",
+    "PMLE exam relevance: low. On the PMLE exam, data questions center on BigQuery, Dataflow, Cloud Storage, Pub/Sub and Agent Platform Feature Store rather than this service."
+  ],
+  "scenarios": [],
+  "commands": []
+}

@@ -1,0 +1,19 @@
+{
+  "keyPoints": [
+    "Cloud Audit Logs record admin activity and (optionally) data access for Google Cloud services, including Agent Platform and BigQuery.",
+    "Used for compliance: who deployed a model, who read training data.",
+    "Data Access logs must be enabled explicitly for most services."
+  ],
+  "scenarios": [
+    {
+      "scenario": "Auditors ask who changed an endpoint's traffic split.",
+      "solution": "Query Admin Activity audit logs for the Agent Platform endpoint."
+    }
+  ],
+  "commands": [
+    {
+      "description": "Read recent admin activity logs",
+      "command": "gcloud logging read 'logName:\"cloudaudit.googleapis.com%2Factivity\"' --limit=20"
+    }
+  ]
+}

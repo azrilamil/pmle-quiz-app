@@ -1,0 +1,19 @@
+{
+  "keyPoints": [
+    "Cloud Logging collects logs from training jobs, endpoints, pipelines and services.",
+    "Endpoint request-response logging writes sampled requests to BigQuery for monitoring and analysis.",
+    "Log-based metrics and sinks feed alerting and long-term storage."
+  ],
+  "scenarios": [
+    {
+      "scenario": "A custom training job fails intermittently.",
+      "solution": "Inspect the job's logs in Cloud Logging and create a log-based alert on the error pattern."
+    }
+  ],
+  "commands": [
+    {
+      "description": "Read endpoint logs",
+      "command": "gcloud logging read 'resource.type=\"aiplatform.googleapis.com/Endpoint\"' --limit=20"
+    }
+  ]
+}

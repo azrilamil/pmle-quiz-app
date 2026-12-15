@@ -1,0 +1,8 @@
+{
+  "keyPoints": [
+    "A customization interface that runs custom WebAssembly filters inside Google Cloud load-balancing pipelines.",
+    "PMLE exam relevance: low. On the PMLE exam, networking appears as supporting infrastructure: private endpoints over Private Service Connect, VPC Service Controls perimeters and private access to training data."
+  ],
+  "scenarios": [],
+  "commands": []
+}

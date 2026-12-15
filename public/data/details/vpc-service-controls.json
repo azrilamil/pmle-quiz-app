@@ -1,0 +1,19 @@
+{
+  "keyPoints": [
+    "VPC Service Controls create service perimeters around projects to stop data exfiltration from Google APIs such as BigQuery, Cloud Storage and Agent Platform.",
+    "Combine with IAM; perimeters block access from outside even with valid credentials.",
+    "Common answer for 'prevent data exfiltration from ML projects'."
+  ],
+  "scenarios": [
+    {
+      "scenario": "Training data in BigQuery and models in Agent Platform must not be copied to outside projects.",
+      "solution": "Put the projects in a VPC Service Controls perimeter restricting BigQuery, Cloud Storage and Agent Platform."
+    }
+  ],
+  "commands": [
+    {
+      "description": "Create a perimeter",
+      "command": "gcloud access-context-manager perimeters create ml_perimeter \\\n  --policy=POLICY_ID --title=\"ML perimeter\" \\\n  --resources=projects/PROJECT_NUMBER \\\n  --restricted-services=aiplatform.googleapis.com,bigquery.googleapis.com,storage.googleapis.com"
+    }
+  ]
+}

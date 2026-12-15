@@ -1,0 +1,35 @@
+{
+  "keyPoints": [
+    "Eliminates the need to export petabyte-scale structured tables out of BigQuery, significantly increasing development velocity.",
+    "Supports the TRANSFORM clause (ML.STANDARD_SCALER, ML.MIN_MAX_SCALER, ML.QUANTILE_BUCKETIZE, ML.ONE_HOT_ENCODER) to embed training statistics directly into the model artifact and eliminate training-serving skew.",
+    "Supports univariate (ARIMA_PLUS) and multivariate (ARIMA_PLUS_XREG) time-series forecasting with automatic holiday effects, seasonal decomposition, and step-change adjustments.",
+    "Supports ML.EXPLAIN_PREDICT and ML.GLOBAL_EXPLAIN for local and global Shapley feature attributions directly in SQL.",
+    "Models can be exported to Cloud Storage (TensorFlow SavedModel or XGBoost Booster) for online serving on Agent Platform endpoints or in-memory Dataflow RunInference, or registered directly in Agent Platform Model Registry.",
+    "Calls Gemini and embedding models through remote models over a Cloud resource connection: AI.GENERATE_TEXT (successor to ML.GENERATE_TEXT), AI.GENERATE_TABLE and ML.GENERATE_EMBEDDING.",
+    "Tunes Gemini with CREATE MODEL ... REMOTE WITH CONNECTION OPTIONS(ENDPOINT = '<tunable Gemini model>', ...) AS SELECT prompt, label, then ML.EVALUATE. There is no ML.TUNE function."
+  ],
+  "scenarios": [
+    {
+      "scenario": "A retail analytics team needs to build a customer churn model over 20 TB of BigQuery data and prevent training-serving skew without writing Python pipelines.",
+      "solution": "Train a BOOSTED_TREE_CLASSIFIER in BigQuery ML and define all numeric scalers and categorical encoders inside the CREATE MODEL ... TRANSFORM(...) clause."
+    },
+    {
+      "scenario": "A streaming Dataflow pipeline requires sub-50ms inference from a trained BigQuery ML logistic regression model.",
+      "solution": "Export the BigQuery ML model to Cloud Storage as a TensorFlow SavedModel and load it directly inside the Apache Beam pipeline using Apache Beam RunInference (apache_beam.ml.inference.RunInference)."
+    }
+  ],
+  "commands": [
+    {
+      "description": "Export a trained BigQuery ML model to Cloud Storage",
+      "command": "bq extract -m project_id:dataset.churn_model gs://my-bucket/exported-bqml-model"
+    },
+    {
+      "description": "Train a BQML model with the TRANSFORM clause",
+      "command": "CREATE OR REPLACE MODEL `dataset.churn_model`\nTRANSFORM(ML.STANDARD_SCALER(spend) OVER() AS scaled_spend, ML.ONE_HOT_ENCODER(region) OVER() AS enc_region, label)\nOPTIONS(model_type='LOGISTIC_REG', input_label_cols=['label']) AS\nSELECT spend, region, label FROM `dataset.customers`;"
+    },
+    {
+      "description": "Fine-tune a Gemini model in SQL",
+      "command": "CREATE OR REPLACE MODEL `dataset.tuned_gemini`\n  REMOTE WITH CONNECTION `project.us.my_connection`\n  OPTIONS (ENDPOINT = 'gemini-2.5-flash', PROMPT_COL = 'prompt', INPUT_LABEL_COLS = ['label'])\nAS SELECT question AS prompt, answer AS label FROM `dataset.support_pairs`;"
+    }
+  ]
+}

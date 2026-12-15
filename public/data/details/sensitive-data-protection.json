@@ -1,0 +1,14 @@
+{
+  "keyPoints": [
+    "Sensitive Data Protection (Cloud DLP) discovers, classifies and de-identifies sensitive data in BigQuery, Cloud Storage and text.",
+    "De-identification options: masking, redaction, bucketing, deterministic encryption (keeps joins) and format-preserving encryption.",
+    "Use it to remove PII before training or tuning, and inside Model Armor to screen prompts and responses."
+  ],
+  "scenarios": [
+    {
+      "scenario": "Chat logs used for Gemini tuning contain names and phone numbers.",
+      "solution": "De-identify the logs with Sensitive Data Protection before building the tuning dataset."
+    }
+  ],
+  "commands": []
+}

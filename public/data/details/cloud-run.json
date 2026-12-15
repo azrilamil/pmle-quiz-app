@@ -1,0 +1,45 @@
+{
+  "keyPoints": [
+    "Serverless compute runtime that executes stateless HTTP containers, automatically scaling instances up or down to zero.",
+    "Supports NVIDIA L4 GPUs with scale to zero, which makes it a cost-effective option for serving smaller models and open LLMs with bursty traffic.",
+    "Supports scaling down to zero instances when traffic halts, completely eliminating idle compute charges.",
+    "Each instance handles multiple concurrent requests (default 80, maximum 1000), which reduces cold starts and cost.",
+    "Revisions are immutable snapshots of deployed code and settings, enabling safe rollback and traffic splitting.",
+    "Reaches private VPC resources with Direct VPC egress (recommended) or Serverless VPC Access connectors.",
+    "Cloud Run Jobs execute run-to-completion batch tasks that do not handle incoming web request traffic.",
+    "Custom domains can be mapped directly to Cloud Run services with automated SSL certificate provisioning.",
+    "Allows setting minimum instances (e.g. min-instances=1) to keep containers pre-warmed and avoid cold starts.",
+    "Integrates natively with Secret Manager to mount API keys and database credentials as environment variables or volumes.",
+    "Integrates with Cloud IAM to authenticate service-to-service calls using OIDC tokens.",
+    "Billed per 100 milliseconds of CPU and memory execution, optimizing expenses for highly variable traffic.",
+    "Supports CPU allocation configurations: allocated only during request processing, or allocated constantly.",
+    "Deployments are integrated with Cloud Build, compiling source code directly into containers for execution.",
+    "Each revision supports traffic splitting, allowing canary testing by routing small percentages of traffic to a new version.",
+    "Provides built-in request concurrency settings to restrict the load placed on single container instances.",
+    "Enables ingress restriction settings (internal vs. external) to prevent public access to internal services.",
+    "Monitors container logs and HTTP response latency metrics automatically via Cloud Logging and Cloud Monitoring.",
+    "Supports binary payloads, streaming HTTP responses, and gRPC endpoints.",
+    "Runs containers based on the Knative standard, avoiding vendor lock-in to Google Cloud platforms.",
+    "Allows adjusting execution timeouts up to 60 minutes for long-running API operations."
+  ],
+  "scenarios": [
+    {
+      "scenario": "A company has a web shop backend API container that experiences highly volatile traffic spikes, and wants to pay $0 during nighttime idle periods.",
+      "solution": "Deploy the API container on Cloud Run, setting minimum instances to zero and dynamic scaling to handle sudden spikes."
+    },
+    {
+      "scenario": "A team wants to deploy a new version of a user registration API but wants to route only 10% of live traffic to it to test stability.",
+      "solution": "Deploy a new revision of the Cloud Run service, and configure traffic splitting to route 10% to the new revision and 90% to the active revision."
+    }
+  ],
+  "commands": [
+    {
+      "description": "Deploy a container image to Cloud Run with public access allowed",
+      "command": "gcloud run deploy user-service \\\n  --image=us-central1-docker.pkg.dev/prod-project/apps/user-service:v1 \\\n  --region=us-central1 \\\n  --allow-unauthenticated"
+    },
+    {
+      "description": "Configure traffic splitting, routing 10% to the latest revision and 90% to the stable revision",
+      "command": "gcloud run services update-traffic user-service \\\n  --region=us-central1 \\\n  --to-revisions=LATEST=10,stable-rev-1=90"
+    }
+  ]
+}

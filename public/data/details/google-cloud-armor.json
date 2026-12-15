@@ -1,0 +1,44 @@
+{
+  "keyPoints": [
+    "Web Application Firewall (WAF) protecting internet-facing endpoints from Layer 7 exploits and DDoS floods.",
+    "Deploys at the Google Front End (GFE) edge, filtering requests before they reach compute backend servers.",
+    "Preconfigured WAF rules support checking against OWASP Top 10 exploits like SQLi and XSS.",
+    "Rate Limiting rules automatically ban client IP ranges that exceed configured request count limits.",
+    "Adaptive Protection uses machine learning anomaly detection to generate rules dynamically during attacks.",
+    "Filters traffic based on IP address ranges, geographic country blocks, or request header properties.",
+    "Integrates with Google Cloud Load Balancer, acting as the security gateway for backend services.",
+    "Provides a preview mode to test firewall rules against live traffic logs without blocking requests.",
+    "Protects backend compute instances from volumetric DDoS attacks (Layer 3/4) automatically.",
+    "Allows configuring custom error responses (e.g. 403, 404, 502) when requests are blocked.",
+    "Provides security dashboards to view blocked traffic, rule matches, and threat scores.",
+    "Supports configuring rule priorities to control the order of rule evaluation.",
+    "Enables WAF rule customization using SQL-like expressions to check cookies, headers, and paths.",
+    "Helps mitigate brute force logins, credential stuffing, and web scraping attacks.",
+    "Integrates with Cloud Logging to write rule match logs for security information event management (SIEM).",
+    "Supports edge security policies that apply to Cloud CDN cached content requests.",
+    "Allows Whitelisting administrative IP ranges to bypass web application firewall rules.",
+    "Provides protection policies for internal application load balancers within VPCs.",
+    "Pricing is calculated per security policy per month, plus request verification volumes.",
+    "Essential security layer for public-facing e-commerce APIs and corporate web portals."
+  ],
+  "scenarios": [
+    {
+      "scenario": "A login endpoint is under a distributed brute-force attack from a botnet. Backends are failing due to request volume.",
+      "solution": "Add a rate limiting rule to the Cloud Armor security policy to block client IPs exceeding 100 requests per minute."
+    },
+    {
+      "scenario": "A company wants to block all SQL injection attempts and cross-site scripting (XSS) exploit payloads at the network edge.",
+      "solution": "Apply preconfigured WAF rules ('sqli-stable' and 'xss-stable') to the Cloud Armor policy and attach it to the Load Balancer."
+    }
+  ],
+  "commands": [
+    {
+      "description": "Create a Cloud Armor security policy container",
+      "command": "gcloud compute security-policies create prod-security-policy"
+    },
+    {
+      "description": "Create a security rule inside the policy to block SQL injection traffic",
+      "command": "gcloud compute security-policies rules create 1000 \\\n  --security-policy=prod-security-policy \\\n  --expression=\"evaluatePreconfiguredExpr('sqli-stable')\" \\\n  --action=deny-403"
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "keyPoints": [
+    "Looker is the governed BI platform with a semantic model (LookML).",
+    "Can surface BigQuery ML predictions to business users.",
+    "PMLE relevance: low."
+  ],
+  "scenarios": [
+    {
+      "scenario": "Predicted churn scores in BigQuery must appear in governed business dashboards.",
+      "solution": "Model the prediction table in Looker and expose it in dashboards."
+    }
+  ],
+  "commands": []
+}

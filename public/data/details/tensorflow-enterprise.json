@@ -1,0 +1,14 @@
+{
+  "keyPoints": [
+    "TensorFlow Enterprise provided long-term-supported TensorFlow builds in Deep Learning VM and container images.",
+    "For current work use Deep Learning VM Images, Deep Learning Containers or Agent Platform prebuilt training and serving containers.",
+    "PMLE relevance: low; the 2026 guide de-emphasizes framework internals."
+  ],
+  "scenarios": [
+    {
+      "scenario": "A team needs a supported TensorFlow environment for custom training.",
+      "solution": "Use an Agent Platform prebuilt TensorFlow training container or a Deep Learning Container image."
+    }
+  ],
+  "commands": []
+}

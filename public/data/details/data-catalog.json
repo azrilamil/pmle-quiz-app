@@ -1,0 +1,18 @@
+{
+  "keyPoints": [
+    "Knowledge Catalog discovers, catalogs and governs data and AI assets across BigQuery, Cloud Storage and more.",
+    "Provides metadata search, business glossaries, lineage, data profiling and data quality scans.",
+    "Supports ML governance questions: find trusted training tables, trace lineage and enforce quality checks before training."
+  ],
+  "scenarios": [
+    {
+      "scenario": "Data scientists cannot find which BigQuery tables are approved for training.",
+      "solution": "Catalog the tables in Knowledge Catalog with glossary terms and quality results so they can search for approved assets."
+    },
+    {
+      "scenario": "A training pipeline must stop when source data quality drops.",
+      "solution": "Run Knowledge Catalog data quality scans and gate the pipeline on their results."
+    }
+  ],
+  "commands": []
+}

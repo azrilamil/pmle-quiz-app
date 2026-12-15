@@ -1,0 +1,8 @@
+{
+  "keyPoints": [
+    "A metadata repository service designed to catalog, govern, and coordinate open-source Hive and Spark database tables.",
+    "PMLE exam relevance: low. On the PMLE exam, data questions center on BigQuery, Dataflow, Cloud Storage, Pub/Sub and Agent Platform Feature Store rather than this service."
+  ],
+  "scenarios": [],
+  "commands": []
+}

@@ -1,0 +1,20 @@
+{
+  "keyPoints": [
+    "Cloud SQL is managed MySQL, PostgreSQL and SQL Server for transactional data.",
+    "PostgreSQL supports pgvector for small-scale vector search; AlloyDB adds faster analytics and vector indexing.",
+    "Federated queries let BigQuery read Cloud SQL tables without copying.",
+    "Not a feature store or analytics warehouse; move analytics and training data to BigQuery."
+  ],
+  "scenarios": [
+    {
+      "scenario": "Training data lives in Cloud SQL and analysts need it in BigQuery daily.",
+      "solution": "Use BigQuery federated queries or Datastream CDC into BigQuery."
+    }
+  ],
+  "commands": [
+    {
+      "description": "Create a PostgreSQL instance",
+      "command": "gcloud sql instances create app-db \\\n  --database-version=POSTGRES_16 \\\n  --tier=db-custom-2-7680 \\\n  --region=us-central1"
+    }
+  ]
+}

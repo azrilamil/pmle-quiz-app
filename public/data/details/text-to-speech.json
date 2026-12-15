@@ -1,0 +1,14 @@
+{
+  "keyPoints": [
+    "Text-to-Speech converts text or SSML to natural speech with many voices, including Chirp HD and Neural2 voices.",
+    "Custom voice options exist for brand voices (subject to approval).",
+    "PMLE relevance: low; appears as the pretrained API choice for speech output."
+  ],
+  "scenarios": [
+    {
+      "scenario": "An app needs spoken responses in several languages with no model training.",
+      "solution": "Use the Text-to-Speech API with a suitable prebuilt voice."
+    }
+  ],
+  "commands": []
+}

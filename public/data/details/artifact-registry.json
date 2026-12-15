@@ -1,0 +1,24 @@
+{
+  "keyPoints": [
+    "Artifact Registry stores container images, Python packages, KFP pipeline templates and other artifacts, with regional repositories and IAM.",
+    "Container Registry (gcr.io) is shut down; Artifact Registry is its successor (gcr.io domains can be served from Artifact Registry).",
+    "Custom training and custom serving containers for Agent Platform are pulled from Artifact Registry.",
+    "Vulnerability scanning comes from Artifact Analysis; Binary Authorization can enforce signed images."
+  ],
+  "scenarios": [
+    {
+      "scenario": "A team stores KFP pipeline templates and training images and wants versioned, IAM-controlled access.",
+      "solution": "Use Artifact Registry: a Docker repository for images and a KFP repository for pipeline templates."
+    },
+    {
+      "scenario": "An option says images must be stored in Container Registry.",
+      "solution": "Reject it; Container Registry is shut down and Artifact Registry is required."
+    }
+  ],
+  "commands": [
+    {
+      "description": "Create a Docker repository",
+      "command": "gcloud artifacts repositories create ml-images \\\n  --repository-format=docker \\\n  --location=us-central1"
+    }
+  ]
+}

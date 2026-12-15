@@ -1,0 +1,8 @@
+{
+  "keyPoints": [
+    "A centralized data protection service providing application-consistent backups, immutability, and rapid recovery.",
+    "PMLE exam relevance: low. On the PMLE exam, storage questions usually involve Cloud Storage for datasets and artifacts, and occasionally high-throughput file systems for training."
+  ],
+  "scenarios": [],
+  "commands": []
+}

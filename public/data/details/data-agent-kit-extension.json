@@ -1,0 +1,9 @@
+{
+  "keyPoints": [
+    "An analytical development module designed to let autonomous agents execute complex data queries and reports in BigQuery.",
+    "Developer extension for data agents; outside the PMLE guide.",
+    "PMLE exam relevance: low. On the PMLE exam, data questions center on BigQuery, Dataflow, Cloud Storage, Pub/Sub and Agent Platform Feature Store rather than this service."
+  ],
+  "scenarios": [],
+  "commands": []
+}

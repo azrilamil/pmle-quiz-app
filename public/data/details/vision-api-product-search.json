@@ -1,0 +1,14 @@
+{
+  "keyPoints": [
+    "Vision API Product Search finds visually similar products in a product set you upload.",
+    "For new builds, multimodal embeddings plus Vector Search are a common, more flexible alternative.",
+    "PMLE relevance: low."
+  ],
+  "scenarios": [
+    {
+      "scenario": "A retailer wants shoppers to search the catalog by photo.",
+      "solution": "Use multimodal embeddings with Vector Search, or Vision API Product Search for a managed option."
+    }
+  ],
+  "commands": []
+}

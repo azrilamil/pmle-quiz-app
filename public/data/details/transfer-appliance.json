@@ -1,0 +1,14 @@
+{
+  "keyPoints": [
+    "Transfer Appliance is a physical device for offline bulk data transfer when network transfer would take too long.",
+    "Rule of thumb: consider it for hundreds of terabytes or more over limited bandwidth.",
+    "PMLE relevance: low."
+  ],
+  "scenarios": [
+    {
+      "scenario": "A lab has 500 TB of images and a slow link.",
+      "solution": "Ship the data with Transfer Appliance."
+    }
+  ],
+  "commands": []
+}

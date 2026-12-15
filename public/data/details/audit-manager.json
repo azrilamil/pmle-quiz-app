@@ -1,0 +1,8 @@
+{
+  "keyPoints": [
+    "An automated governance tool designed to capture access logs and compile evidence records for regulatory audits.",
+    "PMLE exam relevance: low. On the PMLE exam, security and operations questions usually involve IAM least privilege, VPC Service Controls, CMEK, Sensitive Data Protection, Model Armor, Cloud Logging and Cloud Monitoring."
+  ],
+  "scenarios": [],
+  "commands": []
+}

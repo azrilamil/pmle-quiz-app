@@ -1,0 +1,14 @@
+{
+  "keyPoints": [
+    "Looker Studio builds dashboards on BigQuery and other sources.",
+    "Used for sharing model metrics or prediction analytics with business users.",
+    "PMLE relevance: low."
+  ],
+  "scenarios": [
+    {
+      "scenario": "Business users need a dashboard of weekly model accuracy stored in BigQuery.",
+      "solution": "Build a Looker Studio report on the BigQuery metrics table."
+    }
+  ],
+  "commands": []
+}

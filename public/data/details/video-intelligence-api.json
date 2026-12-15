@@ -1,0 +1,19 @@
+{
+  "keyPoints": [
+    "Video Intelligence API annotates stored or streaming video: labels, shot changes, object tracking, text (OCR), explicit content, person and face detection, and speech transcription.",
+    "Use it for generic video understanding; train a custom model (Agent Platform AutoML video) or prompt Gemini for custom classes or reasoning.",
+    "Annotations are long-running operations on videos in Cloud Storage."
+  ],
+  "scenarios": [
+    {
+      "scenario": "A media archive needs searchable labels and shot boundaries for thousands of videos.",
+      "solution": "Run label and shot change detection with the Video Intelligence API on videos in Cloud Storage."
+    }
+  ],
+  "commands": [
+    {
+      "description": "Detect labels in a video",
+      "command": "gcloud ml video detect-labels gs://my-bucket/clip.mp4"
+    }
+  ]
+}

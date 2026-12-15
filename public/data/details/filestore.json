@@ -1,0 +1,19 @@
+{
+  "keyPoints": [
+    "Filestore is managed NFS for workloads that need a shared POSIX file system.",
+    "Useful for shared datasets or checkpoints across training nodes.",
+    "For very high throughput AI training, Managed Lustre is the specialized option."
+  ],
+  "scenarios": [
+    {
+      "scenario": "Several training VMs must read the same files through a POSIX path.",
+      "solution": "Mount a Filestore share on all VMs."
+    }
+  ],
+  "commands": [
+    {
+      "description": "Create an instance",
+      "command": "gcloud filestore instances create shared-data \\\n  --zone=us-central1-a --tier=BASIC_HDD \\\n  --file-share=name=vol1,capacity=1TB --network=name=default"
+    }
+  ]
+}

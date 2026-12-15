@@ -1,0 +1,19 @@
+{
+  "keyPoints": [
+    "Secure Source Manager is Google Cloud's regionally deployed, single-tenant managed Git service.",
+    "It replaces Cloud Source Repositories for new customers (Cloud Source Repositories is closed to new customers).",
+    "Integrates with Cloud Build triggers, IAM and VPC Service Controls for private ML code hosting."
+  ],
+  "scenarios": [
+    {
+      "scenario": "A regulated team needs Git hosting inside Google Cloud with private networking for its ML code.",
+      "solution": "Use a Secure Source Manager instance and trigger Cloud Build from it."
+    }
+  ],
+  "commands": [
+    {
+      "description": "Create an instance and a repository",
+      "command": "gcloud source-manager instances create my-ssm --region=us-central1\ngcloud source-manager repos create ml-repo --region=us-central1 --instance=my-ssm"
+    }
+  ]
+}

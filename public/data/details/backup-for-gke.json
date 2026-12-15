@@ -1,0 +1,8 @@
+{
+  "keyPoints": [
+    "A specialized service designed to back up, restore, and migrate stateful Kubernetes container storage volumes and application resources.",
+    "PMLE exam relevance: low. On the PMLE exam, storage questions usually involve Cloud Storage for datasets and artifacts, and occasionally high-throughput file systems for training."
+  ],
+  "scenarios": [],
+  "commands": []
+}

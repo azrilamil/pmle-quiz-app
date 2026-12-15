@@ -1,0 +1,28 @@
+{
+  "keyPoints": [
+    "Cloud Build runs CI/CD steps in containers: build and test images, run unit tests on pipeline components, and push to Artifact Registry.",
+    "Triggers start builds from GitHub, GitLab, Bitbucket or Secure Source Manager pushes and pull requests.",
+    "The June 2026 guide names Cloud Build for CI/CD and continuous training: a build can compile a KFP pipeline and submit it to Agent Platform Pipelines.",
+    "Private pools run builds inside your VPC for private dependencies."
+  ],
+  "scenarios": [
+    {
+      "scenario": "Every merge to main should rebuild the training container, run tests and launch the training pipeline.",
+      "solution": "Create a Cloud Build trigger on main whose cloudbuild.yaml builds and pushes the image to Artifact Registry, runs tests and submits the compiled pipeline."
+    },
+    {
+      "scenario": "A build must reach a package mirror that only has a private IP.",
+      "solution": "Run the build on a Cloud Build private pool peered with the VPC."
+    }
+  ],
+  "commands": [
+    {
+      "description": "Build and push a container image",
+      "command": "gcloud builds submit --tag=us-central1-docker.pkg.dev/PROJECT_ID/ml-images/trainer:v1"
+    },
+    {
+      "description": "Create a GitHub trigger for main",
+      "command": "gcloud builds triggers create github \\\n  --repo-owner=my-org --repo-name=ml-repo \\\n  --branch-pattern=\"^main$\" \\\n  --build-config=cloudbuild.yaml"
+    }
+  ]
+}

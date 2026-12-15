@@ -1,0 +1,8 @@
+{
+  "keyPoints": [
+    "A pre-configured library of connectivity adaptors built to interface with popular third-party systems and protocols.",
+    "PMLE exam relevance: low. On the PMLE exam, CI/CD questions center on Cloud Build, Artifact Registry and Agent Platform Pipelines rather than this service."
+  ],
+  "scenarios": [],
+  "commands": []
+}

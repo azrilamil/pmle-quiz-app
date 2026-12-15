@@ -1,0 +1,28 @@
+{
+  "keyPoints": [
+    "Gemini Enterprise Agent Platform (Agent Platform) is the June 2026 name for Vertex AI: one platform for predictive ML, generative AI and agents.",
+    "Covers data and notebooks (Workbench, Colab Enterprise), training (AutoML, custom training, Ray), tuning, Model Registry, endpoints, Pipelines, Feature Store, Model Monitoring and Gen AI evals.",
+    "Exam questions may use either the new Agent Platform names or the older Vertex AI names; they refer to the same services and APIs (aiplatform.googleapis.com).",
+    "Agent building itself (ADK, sessions, memory, multi-agent design) is not an objective in the June 2026 PMLE guide; focus on the ML engineering side: tuning, grounding, evaluation, serving, monitoring and safety."
+  ],
+  "scenarios": [
+    {
+      "scenario": "An exam option says 'Vertex AI Pipelines' while another says 'Agent Platform Pipelines'.",
+      "solution": "Treat them as the same product. Choose based on the requirement (serverless KFP/TFX orchestration with lineage), not on the name."
+    },
+    {
+      "scenario": "A team wants one governed platform for tabular models and Gemini-based applications with shared IAM, VPC Service Controls and CMEK.",
+      "solution": "Use Agent Platform for both: custom or AutoML training plus Model Registry and endpoints for predictive models, and Gemini tuning, grounding and Gen AI evals for generative workloads."
+    }
+  ],
+  "commands": [
+    {
+      "description": "Enable the Agent Platform API",
+      "command": "gcloud services enable aiplatform.googleapis.com"
+    },
+    {
+      "description": "Initialize the Python SDK",
+      "command": "from google.cloud import aiplatform\naiplatform.init(project=\"my-project\", location=\"us-central1\", staging_bucket=\"gs://my-bucket\")"
+    }
+  ]
+}

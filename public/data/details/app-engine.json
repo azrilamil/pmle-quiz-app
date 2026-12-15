@@ -1,0 +1,14 @@
+{
+  "keyPoints": [
+    "App Engine is a legacy serverless app platform.",
+    "For new model-serving apps prefer Cloud Run or Agent Platform endpoints.",
+    "PMLE relevance: low."
+  ],
+  "scenarios": [
+    {
+      "scenario": "An option suggests App Engine for a new GPU inference API.",
+      "solution": "Prefer Cloud Run with GPUs or an Agent Platform endpoint."
+    }
+  ],
+  "commands": []
+}

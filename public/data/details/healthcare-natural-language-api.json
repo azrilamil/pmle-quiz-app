@@ -1,0 +1,14 @@
+{
+  "keyPoints": [
+    "Healthcare Natural Language API extracts medical entities, relations and codes from clinical text.",
+    "Prefer it over building a custom medical NER model when its entity types cover the need.",
+    "PMLE relevance: low to medium; appears as a pretrained industry API choice."
+  ],
+  "scenarios": [
+    {
+      "scenario": "A hospital wants medications and conditions extracted from discharge notes with minimal effort.",
+      "solution": "Use the Healthcare Natural Language API rather than training a custom NER model."
+    }
+  ],
+  "commands": []
+}

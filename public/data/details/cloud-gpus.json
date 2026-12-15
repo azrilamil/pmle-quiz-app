@@ -1,0 +1,23 @@
+{
+  "keyPoints": [
+    "NVIDIA GPUs (for example L4, A100, H100, H200 and Blackwell generations) attach to Compute Engine, GKE, Cloud Run (L4) and Agent Platform training and serving.",
+    "Choose L4 for cost-efficient inference, A100 or H100 class for large training; check regional availability and quotas.",
+    "Spot VMs and Dynamic Workload Scheduler reduce cost for interruptible or queued training."
+  ],
+  "scenarios": [
+    {
+      "scenario": "An inference service needs a GPU but traffic is bursty and drops to zero at night.",
+      "solution": "Serve on Cloud Run with an L4 GPU so it scales to zero."
+    },
+    {
+      "scenario": "A large fine-tuning job can wait for capacity but must be cheap.",
+      "solution": "Use Spot or Dynamic Workload Scheduler capacity with checkpointing."
+    }
+  ],
+  "commands": [
+    {
+      "description": "List GPU types in a zone",
+      "command": "gcloud compute accelerator-types list --filter=\"zone:us-central1-a\""
+    }
+  ]
+}

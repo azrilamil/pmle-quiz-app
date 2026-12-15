@@ -1,0 +1,18 @@
+{
+  "keyPoints": [
+    "Datastream is serverless change data capture (CDC) from MySQL, PostgreSQL, Oracle, SQL Server and others into BigQuery or Cloud Storage.",
+    "Keeps analytical and training data near real time without custom replication code."
+  ],
+  "scenarios": [
+    {
+      "scenario": "Fraud features need operational database changes in BigQuery within minutes.",
+      "solution": "Replicate the source database to BigQuery with Datastream CDC."
+    }
+  ],
+  "commands": [
+    {
+      "description": "List streams",
+      "command": "gcloud datastream streams list --location=us-central1"
+    }
+  ]
+}

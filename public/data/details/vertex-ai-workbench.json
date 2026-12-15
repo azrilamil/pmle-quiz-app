@@ -1,0 +1,24 @@
+{
+  "keyPoints": [
+    "Agent Platform Workbench instances are managed JupyterLab VMs with BigQuery, Cloud Storage and Agent Platform integrations.",
+    "Managed notebooks and user-managed notebooks were retired (support ended April 14, 2025); Workbench instances are the current type.",
+    "Supports GPUs, custom containers, idle shutdown, VPC and CMEK, and scheduled notebook executions.",
+    "Use notebooks for exploration and prototyping; move production training into custom training jobs and Pipelines."
+  ],
+  "scenarios": [
+    {
+      "scenario": "A team must keep notebook data inside a VPC Service Controls perimeter and stop paying for idle VMs.",
+      "solution": "Create Workbench instances without public IP inside the perimeter and enable idle shutdown."
+    },
+    {
+      "scenario": "A prototype in a notebook must become a weekly, reproducible training process.",
+      "solution": "Refactor the notebook into pipeline components and run them on Agent Platform Pipelines instead of scheduling the notebook."
+    }
+  ],
+  "commands": [
+    {
+      "description": "Create a Workbench instance",
+      "command": "gcloud workbench instances create my-instance \\\n  --location=us-central1-a \\\n  --machine-type=n1-standard-4"
+    }
+  ]
+}

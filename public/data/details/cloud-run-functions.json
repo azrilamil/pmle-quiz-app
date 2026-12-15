@@ -1,0 +1,19 @@
+{
+  "keyPoints": [
+    "Cloud Run functions run single-purpose functions on Cloud Run infrastructure, triggered by HTTP or events.",
+    "Typical ML glue: react to a new file, validate it and submit a pipeline run, or call an endpoint for lightweight inference.",
+    "Not suited to heavy training or long-running jobs; use custom training, Dataflow or Batch."
+  ],
+  "scenarios": [
+    {
+      "scenario": "Start the training pipeline whenever a new CSV arrives in Cloud Storage.",
+      "solution": "Deploy a Cloud Run function with a Cloud Storage trigger that submits the pipeline job."
+    }
+  ],
+  "commands": [
+    {
+      "description": "Deploy a function triggered by a bucket",
+      "command": "gcloud functions deploy start-pipeline \\\n  --gen2 --runtime=python312 --region=us-central1 \\\n  --trigger-bucket=training-drop \\\n  --entry-point=main"
+    }
+  ]
+}

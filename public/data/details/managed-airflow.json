@@ -1,0 +1,24 @@
+{
+  "keyPoints": [
+    "Managed Service for Apache Airflow runs Apache Airflow environments for cross-system workflow orchestration.",
+    "Choose it for broad enterprise ETL across many systems; choose Agent Platform Pipelines for ML DAGs with lineage and per-run billing.",
+    "Airflow operators can trigger Agent Platform Pipelines, BigQuery jobs and Dataflow.",
+    "An environment runs continuously, so it costs money even between weekly runs."
+  ],
+  "scenarios": [
+    {
+      "scenario": "A nightly workflow spans SAP extraction, BigQuery loads and Dataflow jobs, then retrains a model.",
+      "solution": "Orchestrate the ETL in Managed Airflow and trigger an Agent Platform Pipelines run as the last task."
+    },
+    {
+      "scenario": "A team only needs a weekly ML retraining DAG at minimal cost.",
+      "solution": "Use Agent Platform Pipelines with a schedule instead of an always-on Airflow environment."
+    }
+  ],
+  "commands": [
+    {
+      "description": "Create an environment",
+      "command": "gcloud composer environments create ml-orchestration --location=us-central1"
+    }
+  ]
+}

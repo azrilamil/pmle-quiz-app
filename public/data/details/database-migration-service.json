@@ -1,0 +1,8 @@
+{
+  "keyPoints": [
+    "An automated database migration service that converts schema structures and replicates live data using Gemini guidance.",
+    "PMLE exam relevance: low. On the PMLE exam, data questions center on BigQuery, Dataflow, Cloud Storage, Pub/Sub and Agent Platform Feature Store rather than this service."
+  ],
+  "scenarios": [],
+  "commands": []
+}

@@ -1,0 +1,24 @@
+{
+  "keyPoints": [
+    "Dataflow runs Apache Beam batch and streaming pipelines serverlessly with autoscaling.",
+    "Standard choice for scalable preprocessing (including TensorFlow Transform) and streaming feature computation.",
+    "RunInference runs models inside Beam pipelines for low-latency streaming or large batch inference.",
+    "Use Flex Templates to package and launch pipelines from CI/CD."
+  ],
+  "scenarios": [
+    {
+      "scenario": "Fraud scores must be computed on a Pub/Sub stream with minimal latency.",
+      "solution": "Use a streaming Dataflow pipeline with RunInference on the exported model."
+    },
+    {
+      "scenario": "Preprocessing for TFX must scale beyond one machine.",
+      "solution": "Run TensorFlow Transform on Dataflow."
+    }
+  ],
+  "commands": [
+    {
+      "description": "Run a Flex Template",
+      "command": "gcloud dataflow flex-template run features-$(date +%Y%m%d) \\\n  --template-file-gcs-location=gs://my-bucket/templates/features.json \\\n  --region=us-central1"
+    }
+  ]
+}

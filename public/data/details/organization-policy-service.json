@@ -1,0 +1,19 @@
+{
+  "keyPoints": [
+    "Organization policies set guardrails such as allowed resource locations or disabling service account key creation.",
+    "Used to keep ML data and models in approved regions.",
+    "PMLE relevance: low."
+  ],
+  "scenarios": [
+    {
+      "scenario": "All ML resources must stay in EU regions.",
+      "solution": "Apply the gcp.resourceLocations constraint at the folder or organization."
+    }
+  ],
+  "commands": [
+    {
+      "description": "Describe the resource locations policy",
+      "command": "gcloud org-policies describe constraints/gcp.resourceLocations --project=PROJECT_ID"
+    }
+  ]
+}

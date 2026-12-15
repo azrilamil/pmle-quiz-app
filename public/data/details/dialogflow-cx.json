@@ -1,0 +1,14 @@
+{
+  "keyPoints": [
+    "Dialogflow CX builds conversational agents with flows, pages and state handlers, and adds generative features such as generators and data store (Agent Search) grounding.",
+    "Best for structured, deterministic conversation flows such as contact center IVR.",
+    "PMLE relevance: low; the guide focuses on ML engineering rather than conversation design."
+  ],
+  "scenarios": [
+    {
+      "scenario": "A contact center needs a voice bot with strict, auditable conversation steps.",
+      "solution": "Use Dialogflow CX flows, adding data store grounding only for open questions."
+    }
+  ],
+  "commands": []
+}

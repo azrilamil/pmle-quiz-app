@@ -1,0 +1,15 @@
+{
+  "keyPoints": [
+    "Cloud Source Repositories is closed to new customers.",
+    "Use Secure Source Manager, or GitHub/GitLab connected to Cloud Build, for new ML CI/CD setups.",
+    "Older exam questions may still mention it; treat it as a generic private Git repository.",
+    "PMLE exam relevance: low (deprecated and closed to new customers)."
+  ],
+  "scenarios": [
+    {
+      "scenario": "A new project needs private Git hosting on Google Cloud.",
+      "solution": "Choose Secure Source Manager rather than Cloud Source Repositories."
+    }
+  ],
+  "commands": []
+}

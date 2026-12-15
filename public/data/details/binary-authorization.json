@@ -1,0 +1,19 @@
+{
+  "keyPoints": [
+    "Binary Authorization enforces that only trusted, attested container images deploy to GKE or Cloud Run.",
+    "Attestations are created in CI (for example by Cloud Build) after tests and scans pass.",
+    "Used in ML supply-chain security questions for serving containers."
+  ],
+  "scenarios": [
+    {
+      "scenario": "Only images built and tested by the CI pipeline may serve models on GKE.",
+      "solution": "Require attestations with a Binary Authorization policy and have Cloud Build sign images after tests pass."
+    }
+  ],
+  "commands": [
+    {
+      "description": "Import a policy",
+      "command": "gcloud container binauthz policy import policy.yaml"
+    }
+  ]
+}

@@ -1,0 +1,8 @@
+{
+  "keyPoints": [
+    "A diagnostic and compliance tool that assesses workloads (such as SAP) against configuration best practices and security baselines.",
+    "PMLE exam relevance: low. On the PMLE exam, compute questions center on Agent Platform training and endpoints, GKE, Cloud Run and the choice between CPUs, GPUs and TPUs rather than this service."
+  ],
+  "scenarios": [],
+  "commands": []
+}

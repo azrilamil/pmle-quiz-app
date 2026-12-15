@@ -1,0 +1,19 @@
+{
+  "keyPoints": [
+    "Agent Development Kit (ADK) is Google's open-source framework for building agents in code (Python, Java and others), with tools, multi-agent composition and evaluation.",
+    "Agents built with ADK deploy to Agent Runtime, Cloud Run or GKE.",
+    "PMLE relevance: low. The June 2026 guide has no agent-building objective; expect ADK only as context in gen AI evaluation or safety questions."
+  ],
+  "scenarios": [
+    {
+      "scenario": "An exam option proposes building a custom agent framework from scratch for a simple grounded Q&A bot.",
+      "solution": "Prefer managed grounding (Agent Search) or an existing framework such as ADK; writing a framework from scratch is rarely the lowest-effort answer."
+    }
+  ],
+  "commands": [
+    {
+      "description": "Install ADK and launch the local dev UI",
+      "command": "pip install google-adk\nadk web"
+    }
+  ]
+}

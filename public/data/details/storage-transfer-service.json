@@ -1,0 +1,18 @@
+{
+  "keyPoints": [
+    "Storage Transfer Service moves large datasets from AWS S3, Azure, HTTP sources or on-premises file systems into Cloud Storage, once or on a schedule.",
+    "Preferred over custom copy scripts for bulk migration of training data."
+  ],
+  "scenarios": [
+    {
+      "scenario": "Petabytes of training images in S3 must move to Cloud Storage.",
+      "solution": "Create a Storage Transfer Service job."
+    }
+  ],
+  "commands": [
+    {
+      "description": "Create a transfer job from S3",
+      "command": "gcloud transfer jobs create s3://source-bucket gs://training-data --source-creds-file=creds.json"
+    }
+  ]
+}

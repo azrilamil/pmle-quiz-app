@@ -1,0 +1,9 @@
+{
+  "keyPoints": [
+    "A stateful storage system that allows agents to write, extract, and retrieve long-term memories to retain context during multi-turn interactions.",
+    "Stores long-term agent memory; agent memory is outside the PMLE guide.",
+    "PMLE exam relevance: low. Agent-building services (sessions, memory, gateways, agent catalogs) are outside the June 2026 PMLE guide, which has no agent-building objective. Know the name, not the details."
+  ],
+  "scenarios": [],
+  "commands": []
+}

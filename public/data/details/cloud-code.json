@@ -1,0 +1,8 @@
+{
+  "keyPoints": [
+    "IDE extensions (supporting IntelliJ and VS Code) designed to facilitate rapid local Kubernetes and serverless development.",
+    "PMLE exam relevance: low. On the PMLE exam, CI/CD questions center on Cloud Build, Artifact Registry and Agent Platform Pipelines rather than this service."
+  ],
+  "scenarios": [],
+  "commands": []
+}

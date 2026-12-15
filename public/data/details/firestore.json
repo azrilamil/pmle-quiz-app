@@ -1,0 +1,44 @@
+{
+  "keyPoints": [
+    "Serverless document database optimized for mobile, web, and server application development.",
+    "Supports Native Mode for real-time synchronization listeners and direct client-side SDK integration.",
+    "Supports Datastore Mode for high-throughput server backends requiring backwards-compatible Datastore API access.",
+    "Automatically indexes every field in a document, enabling fast querying without manual configuration.",
+    "Composite indices are required for queries that filter on multiple properties, and must be created manually.",
+    "Point-in-Time Recovery (PITR) allows database rollbacks to any specific microsecond to recover from corruption.",
+    "Transactions execute with ACID compliance across multiple documents, ensuring data consistency.",
+    "Supports offline data caching on client SDKs, syncing changes automatically once connection resumes.",
+    "Allows defining Security Rules to validate database writes and authorize requests directly from clients.",
+    "Integrates with vector similarity search to execute semantic search queries on embedded vector properties.",
+    "Offers a multi-region configuration that replicates data across zones and regions for high availability.",
+    "Billing is based on document read, write, and delete counts, alongside database storage size.",
+    "Allows exporting collection datasets to Cloud Storage for backup or BigQuery analysis.",
+    "Provides sub-second real-time notifications to thousands of connected clients simultaneously.",
+    "Limits individual document sizes to 1MB and limits write rates to a single document to 1 write per second.",
+    "Supports collection groups, allowing queries to search across identical collections nested inside documents.",
+    "Integrates with Firebase Authentication to validate user identity contexts inside security rules.",
+    "Provides query performance recommendations and slow-query log diagnostics.",
+    "Supports cursor-based query pagination to load large datasets incrementally.",
+    "Requires no infrastructure provisioning, automatically scaling capacity to handle millions of active users."
+  ],
+  "scenarios": [
+    {
+      "scenario": "A mobile chat application needs a database that syncs user message lists instantly across devices and supports offline typing when tunnels are offline.",
+      "solution": "Configure Firestore in Native Mode and attach real-time snapshot listeners to the client-side mobile application SDKs."
+    },
+    {
+      "scenario": "An API query sorting records by user age and registration date is failing with a missing index exception.",
+      "solution": "Retrieve the composite index generation link from the error message, and create the index in Firestore."
+    }
+  ],
+  "commands": [
+    {
+      "description": "Create a Native Mode Firestore database in the us-central1 region",
+      "command": "gcloud firestore databases create --location=us-central1 --type=firestore-native"
+    },
+    {
+      "description": "Export the Firestore database collections to a backup storage bucket",
+      "command": "gcloud firestore export gs://prod-firestore-backups"
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "keyPoints": [
+    "Workflows orchestrates HTTP-based steps and Google Cloud API calls serverlessly with retries and conditions.",
+    "Good for lightweight glue (call a service, start a pipeline, wait, notify); for ML DAGs with lineage prefer Agent Platform Pipelines.",
+    "Often triggered by Eventarc or Cloud Scheduler."
+  ],
+  "scenarios": [
+    {
+      "scenario": "When a file lands, call a validation service and then start a pipeline run.",
+      "solution": "Use Eventarc to trigger a Workflow that calls the validation service and then the Agent Platform Pipelines API."
+    }
+  ],
+  "commands": [
+    {
+      "description": "Deploy a workflow",
+      "command": "gcloud workflows deploy start-retraining --source=workflow.yaml --location=us-central1"
+    }
+  ]
+}

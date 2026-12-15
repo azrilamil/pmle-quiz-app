@@ -1,0 +1,20 @@
+{
+  "keyPoints": [
+    "Defaults to Bayesian Optimization, modeling the objective function with a Gaussian Process to select promising hyperparameter combinations in far fewer trials than Grid or Random search.",
+    "Supports multi-objective optimization (for example, simultaneously maximizing model accuracy and minimizing inference latency) to discover the Pareto frontier.",
+    "Provides MedianAutomatedStoppingConfig and DecayCurveAutomatedStoppingConfig to terminate underperforming trials early and save GPU/TPU compute budget.",
+    "Supports UNIT_LOG_SCALE for parameters that span orders of magnitude (such as learning rate or L2 regularization strength)."
+  ],
+  "scenarios": [
+    {
+      "scenario": "A deep learning team has a strict GPU budget of 25 trials to tune learning rate, dropout, and weight decay on a costly multi-GPU training job.",
+      "solution": "Configure an Agent Platform HyperparameterTuningJob with Bayesian optimization, UNIT_LOG_SCALE for the learning rate, and MedianAutomatedStoppingConfig."
+    }
+  ],
+  "commands": [
+    {
+      "description": "Create a hyperparameter tuning job on Agent Platform",
+      "command": "gcloud ai hp-tuning-jobs create \\\n  --region=us-central1 \\\n  --display-name=resnet-tuning \\\n  --config=hptuning_config.yaml"
+    }
+  ]
+}

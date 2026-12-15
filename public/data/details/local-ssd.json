@@ -1,0 +1,19 @@
+{
+  "keyPoints": [
+    "Local SSD is physically attached, very fast and ephemeral storage.",
+    "Good for training scratch space and caching; data is lost when the VM stops.",
+    "PMLE relevance: low."
+  ],
+  "scenarios": [
+    {
+      "scenario": "A training job needs very fast temporary storage for shuffled data.",
+      "solution": "Attach Local SSD and keep durable copies in Cloud Storage."
+    }
+  ],
+  "commands": [
+    {
+      "description": "Create a VM with an NVMe Local SSD",
+      "command": "gcloud compute instances create trainer --zone=us-central1-a --machine-type=n2-standard-8 --local-ssd=interface=NVME"
+    }
+  ]
+}

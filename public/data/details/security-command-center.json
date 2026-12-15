@@ -1,0 +1,8 @@
+{
+  "keyPoints": [
+    "A unified posture-management engine that analyzes configurations, detects active attacks, and maps compliance gaps.",
+    "PMLE exam relevance: low. On the PMLE exam, security and operations questions usually involve IAM least privilege, VPC Service Controls, CMEK, Sensitive Data Protection, Model Armor, Cloud Logging and Cloud Monitoring."
+  ],
+  "scenarios": [],
+  "commands": []
+}

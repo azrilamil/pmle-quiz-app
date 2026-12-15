@@ -1,0 +1,20 @@
+{
+  "keyPoints": [
+    "Provides Pointwise and Pairwise LLM-as-a-Judge autorater evaluations calibrated against human preferences.",
+    "Computes Groundedness (whether every claim in the response is supported by the retrieved RAG context), Instruction Following / Fulfillment, Safety, and Summarization Quality.",
+    "Supports Computation-Based deterministic metrics (ROUGE-L, BLEU, Exact Match, JSON schema validity, Tool-Call / Trajectory accuracy for AI agents).",
+    "Integrates directly into Agent Platform Experiments and CI/CD pipelines so prompt template or LoRA adapter changes are gated before deployment."
+  ],
+  "scenarios": [
+    {
+      "scenario": "An enterprise GenAI team wants to compare two prompt templates and a LoRA-tuned Gemini Flash model across 500 golden support queries to measure factual adherence to retrieved context.",
+      "solution": "Run an evaluation job using Gen AI evals with Pointwise Groundedness and Pairwise Summarization Quality autorater metrics."
+    }
+  ],
+  "commands": [
+    {
+      "description": "Run Gen AI evals with the Python SDK",
+      "command": "from vertexai.evaluation import EvalTask\neval_task = EvalTask(dataset=eval_df, metrics=['groundedness', 'fulfillment', 'coherence'])\nresult = eval_task.evaluate(model=gemini_model)"
+    }
+  ]
+}

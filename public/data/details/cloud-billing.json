@@ -1,0 +1,19 @@
+{
+  "keyPoints": [
+    "Cloud Billing budgets and alerts track spend; billing export to BigQuery enables cost analysis by label.",
+    "Label training jobs and endpoints to attribute ML costs.",
+    "PMLE relevance: low to medium for cost questions."
+  ],
+  "scenarios": [
+    {
+      "scenario": "A team wants an alert at 90% of the monthly ML budget.",
+      "solution": "Create a Cloud Billing budget with a 90% threshold rule."
+    }
+  ],
+  "commands": [
+    {
+      "description": "Create a budget",
+      "command": "gcloud billing budgets create \\\n  --billing-account=BILLING_ACCOUNT_ID \\\n  --display-name=\"ML budget\" \\\n  --budget-amount=1000USD \\\n  --threshold-rule=percent=0.9"
+    }
+  ]
+}

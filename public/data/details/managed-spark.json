@@ -1,0 +1,19 @@
+{
+  "keyPoints": [
+    "Managed Spark covers Dataproc clusters and serverless Spark batches for Apache Spark and Hadoop workloads.",
+    "Choose it when you already have Spark code or need Spark MLlib; the June 2026 guide lists Apache Spark among data processing options.",
+    "Serverless batches avoid cluster management; ephemeral clusters cut cost for scheduled jobs."
+  ],
+  "scenarios": [
+    {
+      "scenario": "A team has existing PySpark feature engineering code and wants no cluster management.",
+      "solution": "Run it as a serverless Spark batch."
+    }
+  ],
+  "commands": [
+    {
+      "description": "Submit a serverless PySpark batch",
+      "command": "gcloud dataproc batches submit pyspark gs://my-bucket/features.py --region=us-central1"
+    }
+  ]
+}

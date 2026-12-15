@@ -1,0 +1,19 @@
+{
+  "keyPoints": [
+    "Artifact Analysis scans images in Artifact Registry for OS and language package vulnerabilities and stores metadata.",
+    "On-demand scanning can run in CI before pushing.",
+    "PMLE relevance: low; part of secure ML container supply chains."
+  ],
+  "scenarios": [
+    {
+      "scenario": "Serving images must be scanned for vulnerabilities before release.",
+      "solution": "Enable Artifact Analysis scanning and gate deployment with Binary Authorization."
+    }
+  ],
+  "commands": [
+    {
+      "description": "Scan an image on demand",
+      "command": "gcloud artifacts docker images scan us-central1-docker.pkg.dev/PROJECT_ID/ml-images/server:v2 --remote"
+    }
+  ]
+}

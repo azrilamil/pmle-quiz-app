@@ -1,0 +1,14 @@
+{
+  "keyPoints": [
+    "IAP controls access to web apps and VMs by user identity without a VPN.",
+    "Common for securing internal model demo apps and SSH to training VMs.",
+    "PMLE relevance: low."
+  ],
+  "scenarios": [
+    {
+      "scenario": "An internal Streamlit app showing model predictions must be limited to employees.",
+      "solution": "Put it behind a load balancer with IAP enabled."
+    }
+  ],
+  "commands": []
+}

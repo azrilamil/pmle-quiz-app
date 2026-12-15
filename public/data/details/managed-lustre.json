@@ -1,0 +1,14 @@
+{
+  "keyPoints": [
+    "Managed Lustre is a high-throughput parallel file system for large AI and HPC training and checkpointing.",
+    "Choose it when thousands of accelerators need very high aggregate read and write bandwidth.",
+    "PMLE relevance: low to medium."
+  ],
+  "scenarios": [
+    {
+      "scenario": "A large TPU or GPU cluster is bottlenecked writing checkpoints.",
+      "solution": "Use Managed Lustre for the training data and checkpoint file system."
+    }
+  ],
+  "commands": []
+}

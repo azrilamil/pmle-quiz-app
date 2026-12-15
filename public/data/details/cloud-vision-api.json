@@ -1,0 +1,27 @@
+{
+  "keyPoints": [
+    "Cloud Vision API provides pretrained image analysis: labels, objects, OCR, faces, landmarks, logos, SafeSearch and image properties.",
+    "Logo detection only recognizes well-known logos; new or proprietary logos need a custom model (Agent Platform AutoML object detection).",
+    "Use it when generic labels suffice; use AutoML image or Gemini multimodal prompting when you need custom classes."
+  ],
+  "scenarios": [
+    {
+      "scenario": "A marketplace wants to flag adult content in user-uploaded photos.",
+      "solution": "Use the Vision API SafeSearch detection."
+    },
+    {
+      "scenario": "A startup needs to locate its own new logo in photos.",
+      "solution": "Label images with bounding boxes and train an Agent Platform AutoML object detection model; Vision API logo detection will not know the logo."
+    }
+  ],
+  "commands": [
+    {
+      "description": "Detect labels in an image",
+      "command": "gcloud ml vision detect-labels gs://my-bucket/image.jpg"
+    },
+    {
+      "description": "Detect logos",
+      "command": "gcloud ml vision detect-logos gs://my-bucket/image.jpg"
+    }
+  ]
+}

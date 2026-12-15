@@ -1,0 +1,24 @@
+{
+  "keyPoints": [
+    "RAG Engine is the managed retrieval-augmented generation service in Agent Platform: it ingests documents into a corpus, chunks and embeds them, and retrieves context for Gemini.",
+    "Backends include a managed vector database or your own Vector Search, Feature Store or third-party vector stores.",
+    "Use RAG (grounding) for fresh or frequently changing facts and citations; use tuning for style, format and domain behavior, not for facts.",
+    "Compared with Agent Search, RAG Engine gives more control over chunking, embeddings and retrieval in code; Agent Search is the more turnkey option."
+  ],
+  "scenarios": [
+    {
+      "scenario": "A support bot must answer from a product catalog that changes daily and must cite sources.",
+      "solution": "Ground Gemini with RAG (RAG Engine or Agent Search) over the catalog instead of fine-tuning, so new facts are available without retraining."
+    },
+    {
+      "scenario": "An engineering team wants to control chunk size and the embedding model for a RAG pipeline in Python.",
+      "solution": "Create a RAG Engine corpus with a custom chunking configuration and attach it as a retrieval tool in the Gen AI SDK."
+    }
+  ],
+  "commands": [
+    {
+      "description": "Create a RAG corpus and import files (Python SDK)",
+      "command": "from vertexai import rag\ncorpus = rag.create_corpus(display_name=\"product-docs\")\nrag.import_files(corpus.name, [\"gs://my-bucket/docs/\"])"
+    }
+  ]
+}

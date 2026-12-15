@@ -1,0 +1,8 @@
+{
+  "keyPoints": [
+    "Fully managed, highly secure virtual developer IDE instances running in private VPC networks.",
+    "PMLE exam relevance: low. On the PMLE exam, CI/CD questions center on Cloud Build, Artifact Registry and Agent Platform Pipelines rather than this service."
+  ],
+  "scenarios": [],
+  "commands": []
+}

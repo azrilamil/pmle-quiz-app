@@ -1,0 +1,14 @@
+{
+  "keyPoints": [
+    "Cloud Load Balancing distributes traffic globally or regionally to GKE, Cloud Run, VMs and serverless backends.",
+    "GKE Inference Gateway extends load balancing with model-aware routing for LLM serving.",
+    "PMLE relevance: supporting."
+  ],
+  "scenarios": [
+    {
+      "scenario": "Self-hosted LLM servers on GKE need routing based on model and load.",
+      "solution": "Use GKE Inference Gateway behind Cloud Load Balancing."
+    }
+  ],
+  "commands": []
+}

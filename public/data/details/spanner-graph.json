@@ -1,0 +1,8 @@
+{
+  "keyPoints": [
+    "A multi-model graph database engine built on Spanner to run highly integrated network queries at global scale.",
+    "PMLE exam relevance: low. On the PMLE exam, data questions center on BigQuery, Dataflow, Cloud Storage, Pub/Sub and Agent Platform Feature Store rather than this service."
+  ],
+  "scenarios": [],
+  "commands": []
+}

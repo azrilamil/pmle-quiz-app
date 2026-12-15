@@ -1,0 +1,19 @@
+{
+  "keyPoints": [
+    "Agent Studio is the console workspace for prompt design, system instructions, few-shot examples, multimodal prompts and model comparison.",
+    "Start here before tuning: prompt engineering costs nothing to train and is the first step of the GenAI adaptation ladder (prompt, then grounding, then tuning).",
+    "Supports launching supervised tuning jobs for Gemini and exporting prompts as code for the Gen AI SDK.",
+    "It is not the enterprise search product: grounded document search is Agent Search."
+  ],
+  "scenarios": [
+    {
+      "scenario": "A product team wants to test whether a Gemini model can classify support tickets correctly before investing in tuning.",
+      "solution": "Prototype the prompt with a system instruction and few-shot examples in Agent Studio and evaluate it on a sample; tune only if prompting cannot meet the target."
+    },
+    {
+      "scenario": "A requirement asks for a low-code assistant that answers from internal PDFs with citations.",
+      "solution": "Use Agent Search for grounding over the PDFs; Agent Studio alone does not index documents."
+    }
+  ],
+  "commands": []
+}

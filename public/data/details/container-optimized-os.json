@@ -1,0 +1,8 @@
+{
+  "keyPoints": [
+    "A minimal, highly secure, Chromium-based Linux operating system image pre-configured to run containerized workloads.",
+    "PMLE exam relevance: low. On the PMLE exam, compute questions center on Agent Platform training and endpoints, GKE, Cloud Run and the choice between CPUs, GPUs and TPUs rather than this service."
+  ],
+  "scenarios": [],
+  "commands": []
+}

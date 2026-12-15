@@ -1,0 +1,20 @@
+{
+  "keyPoints": [
+    "Delivers sub-10ms approximate nearest neighbor (ANN) lookup across tens of millions to billions of high-dimensional embeddings.",
+    "Supports Streaming Update indices (new vectors are searchable within seconds) and Batch Update indices (cost-effective periodic index rebuilds).",
+    "Supports hybrid search (combining dense semantic embeddings with sparse token embeddings via Reciprocal Rank Fusion) and boolean metadata token pre-filtering.",
+    "Integrates with Private Service Connect (PSC) and VPC peering for ultra-low-latency private network calls."
+  ],
+  "scenarios": [
+    {
+      "scenario": "An e-commerce marketplace needs sub-20ms visual similarity search across 10 million catalog items where newly listed products must appear in search results immediately.",
+      "solution": "Deploy a Vector Search index configured for Streaming Updates with category and in-stock token pre-filtering."
+    }
+  ],
+  "commands": [
+    {
+      "description": "Create a Vector Search index",
+      "command": "gcloud ai indexes create \\\n  --display-name=catalog-scann-index \\\n  --metadata-file=index_metadata.json \\\n  --region=us-central1"
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "keyPoints": [
+    "Document AI extracts structured data from documents with pretrained processors (OCR, Form Parser, Layout Parser, invoice, receipt, identity and others).",
+    "Custom extractors and classifiers can be trained with few labeled documents, including generative AI based extraction.",
+    "Layout Parser produces layout-aware chunks (tables, headings) that feed RAG pipelines and Agent Search.",
+    "Prefer a pretrained processor over building a custom vision model when the document type is supported."
+  ],
+  "scenarios": [
+    {
+      "scenario": "An accounts payable team needs invoice totals, dates and line items extracted from scanned PDFs with minimal effort.",
+      "solution": "Use the Document AI Invoice Parser rather than training a custom model."
+    },
+    {
+      "scenario": "A RAG system loses table structure when indexing PDF manuals.",
+      "solution": "Parse the PDFs with Document AI Layout Parser before indexing so tables and headings stay intact."
+    }
+  ],
+  "commands": [
+    {
+      "description": "Process a document with a processor (REST)",
+      "command": "curl -X POST \\\n  -H \"Authorization: Bearer $(gcloud auth print-access-token)\" \\\n  -H \"Content-Type: application/json\" \\\n  -d @request.json \\\n  \"https://us-documentai.googleapis.com/v1/projects/PROJECT_ID/locations/us/processors/PROCESSOR_ID:process\""
+    }
+  ]
+}

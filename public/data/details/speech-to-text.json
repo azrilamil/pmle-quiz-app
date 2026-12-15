@@ -1,0 +1,24 @@
+{
+  "keyPoints": [
+    "Speech-to-Text transcribes audio with Chirp models (Google's universal speech models) across many languages.",
+    "Supports synchronous, streaming and batch (long audio from Cloud Storage) recognition, plus speaker diarization and word timestamps.",
+    "Model adaptation (phrase sets and custom classes) improves accuracy on domain terms without training a model.",
+    "Prefer it over training a custom ASR model; combine with Gemini for summarization of transcripts."
+  ],
+  "scenarios": [
+    {
+      "scenario": "A call center wants transcripts of recorded calls with speaker labels for analytics.",
+      "solution": "Run batch recognition on the recordings in Cloud Storage with speaker diarization enabled."
+    },
+    {
+      "scenario": "Product names are frequently mistranscribed.",
+      "solution": "Add the product names through model adaptation phrase sets instead of building a custom model."
+    }
+  ],
+  "commands": [
+    {
+      "description": "Transcribe an audio file",
+      "command": "gcloud ml speech recognize gs://my-bucket/call.flac --language-code=en-US"
+    }
+  ]
+}

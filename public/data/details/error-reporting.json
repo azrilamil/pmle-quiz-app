@@ -1,0 +1,8 @@
+{
+  "keyPoints": [
+    "A diagnostics service that automatically clusters, reports, and notifies developers of runtime application crashes and exceptions.",
+    "PMLE exam relevance: low. On the PMLE exam, security and operations questions usually involve IAM least privilege, VPC Service Controls, CMEK, Sensitive Data Protection, Model Armor, Cloud Logging and Cloud Monitoring."
+  ],
+  "scenarios": [],
+  "commands": []
+}

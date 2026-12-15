@@ -1,0 +1,8 @@
+{
+  "keyPoints": [
+    "A managed gateway designed to secure and control access to backend services, cloud functions, and API endpoints.",
+    "PMLE exam relevance: low. On the PMLE exam, CI/CD questions center on Cloud Build, Artifact Registry and Agent Platform Pipelines rather than this service."
+  ],
+  "scenarios": [],
+  "commands": []
+}

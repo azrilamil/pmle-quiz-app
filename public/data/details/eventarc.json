@@ -1,0 +1,19 @@
+{
+  "keyPoints": [
+    "Eventarc routes events (Cloud Storage object finalized, Pub/Sub messages, audit log events and more) to Cloud Run, Cloud Run functions, Workflows or GKE.",
+    "Enables event-driven continuous training: new training data lands, and a pipeline run starts.",
+    "Uses CloudEvents format and IAM-controlled service accounts."
+  ],
+  "scenarios": [
+    {
+      "scenario": "Retraining should start as soon as a new daily export lands in a bucket.",
+      "solution": "Create an Eventarc trigger on object finalized for the bucket that invokes a service which submits the pipeline run."
+    }
+  ],
+  "commands": [
+    {
+      "description": "Trigger a Cloud Run service on new objects",
+      "command": "gcloud eventarc triggers create new-data \\\n  --location=us-central1 \\\n  --destination-run-service=start-pipeline \\\n  --event-filters=\"type=google.cloud.storage.object.v1.finalized\" \\\n  --event-filters=\"bucket=training-drop\" \\\n  --service-account=eventarc@PROJECT_ID.iam.gserviceaccount.com"
+    }
+  ]
+}

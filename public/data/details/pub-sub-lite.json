@@ -1,0 +1,14 @@
+{
+  "keyPoints": [
+    "Pub/Sub Lite is deprecated, closed to new customers since September 24, 2024, and being turned down.",
+    "Migrate to Pub/Sub or Managed Service for Apache Kafka.",
+    "Treat exam options that rely on Pub/Sub Lite for new designs as outdated."
+  ],
+  "scenarios": [
+    {
+      "scenario": "An option proposes Pub/Sub Lite for a new stream.",
+      "solution": "Choose Pub/Sub or Managed Kafka instead."
+    }
+  ],
+  "commands": []
+}

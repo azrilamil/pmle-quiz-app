@@ -1,0 +1,44 @@
+{
+  "keyPoints": [
+    "Computes workloads run on Google's globally distributed KVM hypervisor infrastructure with custom and predefined machine shapes.",
+    "Live Migration automatically transfers running virtual machine instances to alternate hosts during hardware maintenance without downtime.",
+    "Regional Persistent Disks replicate block storage synchronously across two zones in the same region, providing an RPO of zero.",
+    "Local SSDs are physically attached to the server host, delivering ultra-low latency and high IOPS, but are ephemeral in nature.",
+    "Spot VMs offer 60% to 91% discount on standard virtual machines but can be preempted by Google with a 30-second warning.",
+    "Enables custom metadata scripts (startup/shutdown scripts) queried at the link-local metadata server IP address 169.254.169.254.",
+    "Sole-Tenant Nodes isolate physical server hardware for a single client, supporting compliance and licensing requirements.",
+    "Managed Instance Groups (MIGs) utilize templates to autoscale, autoheal, and load balance instances across regional zones.",
+    "Shielded VMs protect instances against boot-level malware and rootkits using Unified Extensible Firmware Interface (UEFI) secure boot.",
+    "Custom Machine Types allow configuring exact vCPU count and memory size, avoiding paying for unused resources.",
+    "IAM permissions for virtual machines are managed using service accounts assigned to instances rather than downloading keys.",
+    "Interconnects and VPC routers enable VMs to communicate privately using internal IP address allocations.",
+    "Supports nested virtualization, allowing developers to run hypervisors inside Compute Engine VMs.",
+    "Provides disk snapshots that are stored redundantly across regions, enabling fast recovery of historical disk states.",
+    "Virtual machine resource tags or network tags allow applying specific firewall policies and routing decisions.",
+    "Integrates with OS Login, linking VM access credentials directly to organizational Google Workspace workspace identities.",
+    "Resource policies allow scheduling automatic disk snapshots and VM start/stop actions to optimize utilization.",
+    "Billed per second with a 1-minute minimum, making it highly cost-effective for short-term batch runs.",
+    "Supports NVIDIA GPU attachment (for example L4, A100 and H100 machine families) for training and inference.",
+    "Provides VM manager capabilities for patch management, OS configuration, and inventory reporting across fleets."
+  ],
+  "scenarios": [
+    {
+      "scenario": "A legacy enterprise accounting system requires direct root access to customize the Linux kernel and attach high-speed local block volumes.",
+      "solution": "Deploy the application on Compute Engine custom virtual machines, attaching Local SSDs for scratch storage and Persistent Disks for durable data."
+    },
+    {
+      "scenario": "A batch media rendering pipeline needs to process thousands of image files on a tight budget. The tasks can be safely interrupted and resumed.",
+      "solution": "Configure a Managed Instance Group using Spot VMs, autoscaling based on pub/sub queue depth to render images at up to 90% discount."
+    }
+  ],
+  "commands": [
+    {
+      "description": "Create a virtual machine instance with network tags and secure Debian image",
+      "command": "gcloud compute instances create prod-web-vm \\\n  --zone=us-central1-a \\\n  --machine-type=e2-standard-4 \\\n  --tags=http-server,https-server \\\n  --image-family=debian-12 \\\n  --image-project=debian-cloud"
+    },
+    {
+      "description": "Establish a secure interactive SSH connection to the virtual machine through an IAP tunnel",
+      "command": "gcloud compute ssh prod-web-vm \\\n  --zone=us-central1-a \\\n  --tunnel-through-iap"
+    }
+  ]
+}

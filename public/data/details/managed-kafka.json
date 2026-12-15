@@ -1,0 +1,19 @@
+{
+  "keyPoints": [
+    "Managed Service for Apache Kafka runs Apache Kafka clusters without broker management.",
+    "Choose it when producers already speak Kafka; Pub/Sub is the serverless Google-native alternative.",
+    "Dataflow and BigQuery can consume Kafka topics for streaming features."
+  ],
+  "scenarios": [
+    {
+      "scenario": "An existing Kafka-based event platform moves to Google Cloud.",
+      "solution": "Use Managed Service for Apache Kafka and process streams with Dataflow."
+    }
+  ],
+  "commands": [
+    {
+      "description": "Create a cluster",
+      "command": "gcloud managed-kafka clusters create events \\\n  --location=us-central1 --cpu=3 --memory=3GiB \\\n  --subnets=projects/PROJECT_ID/regions/us-central1/subnetworks/default"
+    }
+  ]
+}

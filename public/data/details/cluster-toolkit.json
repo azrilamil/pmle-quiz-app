@@ -1,0 +1,8 @@
+{
+  "keyPoints": [
+    "An open-source automation library used to build and configure high-performance computing (HPC) clusters on Google Cloud.",
+    "PMLE exam relevance: low. On the PMLE exam, compute questions center on Agent Platform training and endpoints, GKE, Cloud Run and the choice between CPUs, GPUs and TPUs rather than this service."
+  ],
+  "scenarios": [],
+  "commands": []
+}

@@ -1,0 +1,24 @@
+{
+  "keyPoints": [
+    "Ray on Gemini Enterprise Agent Platform provides managed Ray clusters for distributed Python, data processing, training and tuning.",
+    "The June 2026 guide lists it in Section 5.1 next to Agent Platform Pipelines and Managed Service for Apache Airflow.",
+    "Good fit when existing code already uses Ray (Ray Data, Ray Train, Ray Tune) and you want managed infrastructure with Agent Platform integration.",
+    "Use Pipelines for orchestration, lineage and scheduling; a pipeline step can call a Ray cluster for the heavy distributed work."
+  ],
+  "scenarios": [
+    {
+      "scenario": "A team has a large Ray Train codebase on self-managed VMs and wants managed clusters without rewriting.",
+      "solution": "Run the code on Ray on Gemini Enterprise Agent Platform clusters."
+    },
+    {
+      "scenario": "A weekly retraining workflow needs lineage tracking but its training step is a Ray job.",
+      "solution": "Orchestrate with Agent Platform Pipelines and launch the Ray workload from a pipeline component."
+    }
+  ],
+  "commands": [
+    {
+      "description": "Create a Ray cluster (Python SDK)",
+      "command": "from google.cloud.aiplatform import vertex_ray\nfrom google.cloud.aiplatform.vertex_ray import Resources\ncluster = vertex_ray.create_ray_cluster(\n    head_node_type=Resources(machine_type=\"n2-standard-16\"),\n    worker_node_types=[Resources(machine_type=\"n2-standard-16\", node_count=4)],\n)"
+    }
+  ]
+}

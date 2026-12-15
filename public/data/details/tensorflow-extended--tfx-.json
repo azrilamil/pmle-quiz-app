@@ -1,0 +1,19 @@
+{
+  "keyPoints": [
+    "TensorFlow Data Validation (TFDV): Computes descriptive statistics (StatisticsGen) and validates incoming batches against a fixed schema (ExampleValidator) to block corrupted data before training.",
+    "TensorFlow Transform (TFT): Executes full-pass dataset scaling and vocabulary generation on Dataflow and exports a preprocessing graph embedded directly into the SavedModel to prevent training-serving skew.",
+    "TensorFlow Model Analysis (TFMA / Evaluator): Performs deep slice-based evaluation across subgroup features and compares the Challenger model against the Champion (blessed) model before allowing Pusher deployment."
+  ],
+  "scenarios": [
+    {
+      "scenario": "A healthcare model has 95% overall accuracy, but product owners need to guarantee that False Negative Rate does not degrade on rural hospital slices during automated nightly retraining.",
+      "solution": "Configure the TFX Evaluator component with TFMA SlicingSpec on the hospital_region feature and set a blessing threshold comparing the Challenger against the baseline Champion model."
+    }
+  ],
+  "commands": [
+    {
+      "description": "Compile a TFX pipeline for Agent Platform Pipelines and submit it (Python)",
+      "command": "from tfx.orchestration.kubeflow.v2 import kubeflow_v2_dag_runner\nrunner = kubeflow_v2_dag_runner.KubeflowV2DagRunner(\n    config=kubeflow_v2_dag_runner.KubeflowV2DagRunnerConfig(),\n    output_filename=\"pipeline.json\")\nrunner.run(create_pipeline())\n\nfrom google.cloud import aiplatform\naiplatform.PipelineJob(display_name=\"tfx-run\", template_path=\"pipeline.json\").submit()"
+    }
+  ]
+}

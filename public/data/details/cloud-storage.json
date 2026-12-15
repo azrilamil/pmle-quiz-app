@@ -1,0 +1,44 @@
+{
+  "keyPoints": [
+    "Unified object storage service offering high availability, durability, and standard web API access.",
+    "Offers four storage classes matching access frequencies: Standard, Nearline (30-day), Coldline (90-day), and Archive (365-day).",
+    "Uniform Bucket-Level Access (UBLA) simplifies security by enforcing IAM policies at the bucket level, disabling object ACLs.",
+    "Lifecycle Management Rules automatically transition objects to cheaper classes or delete them based on criteria like age.",
+    "Object Versioning stores historical states of modified files, protecting against accidental overwrite or deletion.",
+    "Signed URLs grant temporary read or write access to private files using service account signatures without Google logins.",
+    "Object Retention Lock (WORM policy) prevents deletion of files until a specified retention term expires.",
+    "Dual-region and Multi-region storage options replicate data across zones and regions to survive regional disasters.",
+    "Storage Transfer Service automates scheduled bulk data imports from AWS S3, Azure Blob, or local network shares.",
+    "Data is encrypted at rest automatically using Google-managed keys, or optionally using Customer-Managed Keys (CMEK).",
+    "Offers strong global consistency, ensuring that read-after-write operations always return the updated object payload.",
+    "Pub/Sub Notifications alert external systems immediately whenever objects are created, overwritten, or deleted.",
+    "Requester Pays configurations charge access and egress fees to the client reading the object rather than the bucket owner.",
+    "Allows setting up static website hosting directly from public buckets, serving content over HTTP.",
+    "Encourages chunked parallel uploads to speed up ingestion of multi-gigabyte or terabyte files.",
+    "Object lifecycle rules support age, created-before, custom-time, and number-of-newer-versions conditions.",
+    "Integrates with Sensitive Data Protection (DLP) to scan files for sensitive PII or credentials automatically.",
+    "Provides hierarchical namespace features to support directory structures and high-throughput file access.",
+    "Supports bucket locks that cannot be bypassed by anyone, including the project owner, once locked.",
+    "Storage pricing is based on GB/month stored, network egress, and operational API requests (Class A/B operations)."
+  ],
+  "scenarios": [
+    {
+      "scenario": "A health portal requires storing patient reports for 7 years. The documents must remain immutable and protected against delete commands.",
+      "solution": "Store reports in a Cloud Storage Archive bucket, enable Object Versioning, and apply a Bucket Lock retention policy of 7 years."
+    },
+    {
+      "scenario": "An app backend needs to let anonymous mobile users upload profile photos directly to a private bucket without signing in to Google.",
+      "solution": "Generate a short-lived Cloud Storage Signed URL with write permissions, letting the client HTTP PUT the image directly."
+    }
+  ],
+  "commands": [
+    {
+      "description": "Upload a local folder to a storage bucket with parallel processing",
+      "command": "gcloud storage cp -r ./local-images gs://prod-media-bucket/"
+    },
+    {
+      "description": "Apply a uniform bucket-level access policy to lock down object permissions",
+      "command": "gcloud storage buckets update gs://prod-media-bucket/ --uniform-bucket-level-access"
+    }
+  ]
+}

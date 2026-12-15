@@ -1,0 +1,19 @@
+{
+  "keyPoints": [
+    "Hyperdisk offers block storage with independently tunable performance.",
+    "Hyperdisk ML is optimized for many VMs reading the same model weights or datasets at high throughput.",
+    "PMLE relevance: low to medium (fast model loading on GKE)."
+  ],
+  "scenarios": [
+    {
+      "scenario": "Hundreds of GKE inference pods load the same large model weights slowly.",
+      "solution": "Store the weights on a Hyperdisk ML volume attached read-only to the nodes."
+    }
+  ],
+  "commands": [
+    {
+      "description": "Create a Hyperdisk ML volume",
+      "command": "gcloud compute disks create model-weights --type=hyperdisk-ml --size=1TB --zone=us-central1-a"
+    }
+  ]
+}

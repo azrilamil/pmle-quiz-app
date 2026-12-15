@@ -1,0 +1,21 @@
+{
+  "keyPoints": [
+    "Training-Serving Skew Detection: Compares live production feature distributions against the original reference training dataset in BigQuery or Cloud Storage.",
+    "Prediction Drift Detection: Tracks how live production inputs or predicted outputs shift longitudinally over sliding time windows (works even when the original training dataset is unavailable).",
+    "Attribution Skew & Drift: Monitors shifts in Agent Platform Explainable AI feature importance rankings over time to catch relationship shifts.",
+    "Uses Jensen-Shannon divergence (numerical features) and L-infinity distance (categorical features), and controls cost via configurable request sampling rates.",
+    "Model Monitoring v2 adds model-centric monitoring: register a model version in Agent Platform Model Registry and monitor it across every endpoint and batch job that serves that model, not just one deployment."
+  ],
+  "scenarios": [
+    {
+      "scenario": "An ML team wants to trigger an automated retraining pipeline whenever live online traffic diverges statistically from the BigQuery table used to train the model.",
+      "solution": "Configure Agent Platform Model Monitoring with Training-Serving Skew detection pointing to the BigQuery training table, and route alerts via Cloud Monitoring / Pub/Sub to Eventarc and Agent Platform Pipelines."
+    }
+  ],
+  "commands": [
+    {
+      "description": "Create a model deployment monitoring job for skew (Model Monitoring v1)",
+      "command": "gcloud ai model-monitoring-jobs create \\\n  --region=us-central1 \\\n  --display-name=fraud-skew-monitor \\\n  --endpoint=ENDPOINT_ID \\\n  --emails=mlops@example.com \\\n  --feature-thresholds=age=0.3,income=0.3 \\\n  --target-field=is_fraud \\\n  --bigquery-uri=bq://PROJECT_ID.dataset.training_table"
+    }
+  ]
+}

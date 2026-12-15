@@ -1,0 +1,19 @@
+{
+  "keyPoints": [
+    "Cloud Deploy manages continuous delivery to GKE, Cloud Run and other targets with promotion between stages, approvals and rollbacks.",
+    "Supports canary deployment strategies for Cloud Run and GKE.",
+    "PMLE relevance: low to medium; model serving on Agent Platform endpoints uses endpoint traffic splitting instead."
+  ],
+  "scenarios": [
+    {
+      "scenario": "A model-serving container on Cloud Run must roll from staging to production with approval.",
+      "solution": "Use a Cloud Deploy delivery pipeline with staging and production targets and a required approval."
+    }
+  ],
+  "commands": [
+    {
+      "description": "Create a release",
+      "command": "gcloud deploy releases create rel-001 \\\n  --delivery-pipeline=model-serving \\\n  --region=us-central1 \\\n  --images=server=us-central1-docker.pkg.dev/PROJECT_ID/ml-images/server:v2"
+    }
+  ]
+}

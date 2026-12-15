@@ -1,0 +1,14 @@
+{
+  "keyPoints": [
+    "AI Hypercomputer is Google Cloud's integrated stack of TPUs, GPUs, networking, storage and software (GKE, XLA, Dynamic Workload Scheduler) for large AI workloads.",
+    "It is an architecture umbrella rather than a single API.",
+    "PMLE relevance: low to medium; know the components (TPU/GPU choice, GKE, Cluster Director, Dynamic Workload Scheduler)."
+  ],
+  "scenarios": [
+    {
+      "scenario": "A team plans multi-thousand-chip training.",
+      "solution": "Use AI Hypercomputer components: TPU or GPU clusters on GKE with high-bandwidth networking and parallel storage such as Managed Lustre."
+    }
+  ],
+  "commands": []
+}

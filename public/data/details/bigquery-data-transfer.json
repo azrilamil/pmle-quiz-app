@@ -1,0 +1,19 @@
+{
+  "keyPoints": [
+    "BigQuery Data Transfer Service schedules loads from SaaS apps, other clouds and scheduled queries into BigQuery.",
+    "Useful for keeping training tables refreshed without custom code.",
+    "PMLE relevance: low to medium."
+  ],
+  "scenarios": [
+    {
+      "scenario": "Ads data must land in BigQuery daily for a forecasting model.",
+      "solution": "Configure a BigQuery Data Transfer Service transfer."
+    }
+  ],
+  "commands": [
+    {
+      "description": "List transfer configs",
+      "command": "bq ls --transfer_config --transfer_location=us"
+    }
+  ]
+}

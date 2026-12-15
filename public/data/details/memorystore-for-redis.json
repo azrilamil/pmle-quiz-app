@@ -1,0 +1,19 @@
+{
+  "keyPoints": [
+    "Memorystore for Redis is a managed in-memory cache with sub-millisecond latency.",
+    "Used to cache precomputed predictions or features for very low-latency serving.",
+    "For governed online features prefer Agent Platform Feature Store online serving."
+  ],
+  "scenarios": [
+    {
+      "scenario": "Recommendations are precomputed nightly and must be served in under 5 ms.",
+      "solution": "Write them to Memorystore for Redis and read them from the serving API."
+    }
+  ],
+  "commands": [
+    {
+      "description": "Create an instance",
+      "command": "gcloud redis instances create rec-cache --size=5 --region=us-central1"
+    }
+  ]
+}

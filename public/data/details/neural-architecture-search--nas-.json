@@ -1,0 +1,14 @@
+{
+  "keyPoints": [
+    "Neural Architecture Search searches model architectures under accuracy and latency constraints.",
+    "Expensive and rarely the right exam answer; prefer pretrained models, AutoML or transfer learning first.",
+    "PMLE relevance: low."
+  ],
+  "scenarios": [
+    {
+      "scenario": "An option proposes NAS for a standard tabular problem.",
+      "solution": "Prefer BigQuery ML or AutoML; NAS adds cost and effort without need."
+    }
+  ],
+  "commands": []
+}

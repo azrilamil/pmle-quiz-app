@@ -1,0 +1,8 @@
+{
+  "keyPoints": [
+    "Dedicated enterprise-grade hardware instances designed to run specialized legacy workloads (such as Oracle databases) near GCP zones.",
+    "PMLE exam relevance: low. On the PMLE exam, compute questions center on Agent Platform training and endpoints, GKE, Cloud Run and the choice between CPUs, GPUs and TPUs rather than this service."
+  ],
+  "scenarios": [],
+  "commands": []
+}

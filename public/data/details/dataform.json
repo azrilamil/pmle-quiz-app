@@ -1,0 +1,14 @@
+{
+  "keyPoints": [
+    "Dataform manages SQL transformation pipelines in BigQuery with version control, dependencies, assertions and scheduling.",
+    "Useful for building reproducible feature tables in SQL before BigQuery ML or Feature Store.",
+    "PMLE relevance: low to medium."
+  ],
+  "scenarios": [
+    {
+      "scenario": "Feature tables are built with ad hoc SQL scripts that break silently.",
+      "solution": "Move them into Dataform with assertions and scheduled runs."
+    }
+  ],
+  "commands": []
+}

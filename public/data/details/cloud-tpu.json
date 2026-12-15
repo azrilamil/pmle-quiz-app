@@ -1,0 +1,19 @@
+{
+  "keyPoints": [
+    "Features high-throughput Matrix Multiply Units (MXUs) natively optimized for bfloat16 mixed-precision arithmetic without requiring dynamic loss scaling.",
+    "Scales synchronously across hundreds or thousands of chips in a TPU Pod using tf.distribute.TPUStrategy, PyTorch/XLA, or JAX (pjit / shard_map).",
+    "Requires high-throughput sharded input pipelines (TFRecords or ArrayRecord in Cloud Storage in the same region) and XLA-compiled static tensor shapes (avoiding dynamic per-step tensor resizing)."
+  ],
+  "scenarios": [
+    {
+      "scenario": "A medical imaging company is scaling a Vision Transformer training job across a 64-core Cloud TPU Pod and wants to halve memory usage while nearly doubling throughput.",
+      "solution": "Wrap model creation inside tf.distribute.TPUStrategy and enable bfloat16 mixed precision."
+    }
+  ],
+  "commands": [
+    {
+      "description": "List available Cloud TPU accelerator types in a zone",
+      "command": "gcloud compute tpus accelerator-types list --zone=us-central1-a"
+    }
+  ]
+}

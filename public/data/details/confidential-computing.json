@@ -1,0 +1,19 @@
+{
+  "keyPoints": [
+    "Confidential VMs and Confidential GKE nodes encrypt data in use with hardware-based memory encryption.",
+    "Confidential computing extends to some GPU workloads for protecting models and data during training or inference.",
+    "PMLE relevance: low; appears in strict data protection scenarios."
+  ],
+  "scenarios": [
+    {
+      "scenario": "A partner's sensitive data must stay encrypted even in memory during model training.",
+      "solution": "Run the workload on Confidential VMs or Confidential GKE nodes."
+    }
+  ],
+  "commands": [
+    {
+      "description": "Create a Confidential VM",
+      "command": "gcloud compute instances create secure-trainer \\\n  --zone=us-central1-a --machine-type=n2d-standard-4 \\\n  --confidential-compute-type=SEV --maintenance-policy=TERMINATE"
+    }
+  ]
+}

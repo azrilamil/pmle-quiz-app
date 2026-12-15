@@ -1,0 +1,24 @@
+{
+  "keyPoints": [
+    "Runs containerized ML pipeline steps serverlessly with zero GKE cluster maintenance, billing only for the compute resources consumed by active steps.",
+    "Natively supports both Kubeflow Pipelines (KFP v2 SDK) for multi-framework Python workflows and TensorFlow Extended (TFX) for standardized large-scale TensorFlow pipelines.",
+    "Automatically records artifacts, parameters, metrics, and execution lineage graphs inside Agent Platform ML Metadata for regulatory auditability.",
+    "Supports step-level execution caching to skip unchanged upstream steps during iterative development, and integrates with Cloud Scheduler and Eventarc for automated continuous training (CT)."
+  ],
+  "scenarios": [
+    {
+      "scenario": "A data science team wants to automate weekly retraining and Champion-Challenger evaluation of an XGBoost and PyTorch ensemble without managing Kubernetes clusters.",
+      "solution": "Compile the workflow into a YAML pipeline spec using the Kubeflow Pipelines (KFP v2) SDK and schedule serverless runs on Agent Platform Pipelines."
+    },
+    {
+      "scenario": "An automated pipeline reuses stale metrics from yesterday when a custom component fetches live unpinned rows from an external database.",
+      "solution": "Disable execution caching on that specific component via .set_caching_options(False) in the KFP pipeline definition."
+    }
+  ],
+  "commands": [
+    {
+      "description": "Submit a compiled KFP or TFX pipeline (Python SDK)",
+      "command": "from google.cloud import aiplatform\naiplatform.init(project=\"PROJECT_ID\", location=\"us-central1\")\njob = aiplatform.PipelineJob(\n    display_name=\"churn-retraining-run\",\n    template_path=\"gs://my-bucket/pipelines/churn_pipeline.yaml\",\n    pipeline_root=\"gs://my-bucket/pipeline-root\")\njob.submit()"
+    }
+  ]
+}

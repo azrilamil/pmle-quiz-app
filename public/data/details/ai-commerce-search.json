@@ -1,0 +1,14 @@
+{
+  "keyPoints": [
+    "AI commerce search, powered by Agent Search for commerce and Recommendations AI, provides product search and recommendations from catalog and user event data.",
+    "Recommendation models such as 'Others You May Like' and 'Frequently Bought Together' are trained and served for you.",
+    "Pick it over custom recommender training when the use case is standard retail search or recommendations."
+  ],
+  "scenarios": [
+    {
+      "scenario": "An online retailer wants personalized product recommendations quickly.",
+      "solution": "Import the catalog and user events and use the managed recommendation models instead of building a custom recommender."
+    }
+  ],
+  "commands": []
+}

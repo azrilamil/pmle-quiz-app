@@ -1,0 +1,19 @@
+{
+  "keyPoints": [
+    "Cloud Monitoring tracks metrics (endpoint latency, error rates, replica counts, GPU utilization) and alerts on them.",
+    "Model Monitoring alerts and custom metrics can notify via email, Pub/Sub or chat to trigger retraining.",
+    "Dashboards combine serving and infrastructure health."
+  ],
+  "scenarios": [
+    {
+      "scenario": "Alert when endpoint p99 latency exceeds 500 ms.",
+      "solution": "Create a Cloud Monitoring alert policy on the endpoint latency metric."
+    }
+  ],
+  "commands": [
+    {
+      "description": "Create an alert policy from a file",
+      "command": "gcloud alpha monitoring policies create --policy-from-file=latency-policy.yaml"
+    }
+  ]
+}

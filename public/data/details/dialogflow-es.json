@@ -1,0 +1,9 @@
+{
+  "keyPoints": [
+    "A standard conversational design interface optimized for building lightweight virtual assistants and chat interfaces.",
+    "The older Dialogflow edition; new conversational builds use Dialogflow CX or Gemini-based agents.",
+    "PMLE exam relevance: low. Agent-building services (sessions, memory, gateways, agent catalogs) are outside the June 2026 PMLE guide, which has no agent-building objective. Know the name, not the details."
+  ],
+  "scenarios": [],
+  "commands": []
+}

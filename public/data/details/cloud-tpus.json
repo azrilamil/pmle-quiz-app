@@ -1,0 +1,24 @@
+{
+  "keyPoints": [
+    "Cloud TPUs accelerate large matrix workloads; recent generations include v5e, v5p, Trillium (v6e) and Ironwood for inference.",
+    "Best for large transformer training and high-throughput inference with JAX, PyTorch/XLA or TensorFlow; models need static shapes and XLA-friendly ops.",
+    "Available as TPU VMs, in GKE node pools and through Agent Platform custom training.",
+    "Prefer GPUs for custom CUDA ops or small, dynamic-shape models."
+  ],
+  "scenarios": [
+    {
+      "scenario": "A team trains a large transformer in JAX and wants the best price-performance at scale.",
+      "solution": "Use TPU slices (for example v5e or Trillium) through Agent Platform custom training or GKE."
+    },
+    {
+      "scenario": "A model relies on custom CUDA kernels.",
+      "solution": "Use GPUs; TPUs cannot run CUDA code."
+    }
+  ],
+  "commands": [
+    {
+      "description": "List TPU accelerator types in a zone",
+      "command": "gcloud compute tpus accelerator-types list --zone=us-central1-a"
+    }
+  ]
+}

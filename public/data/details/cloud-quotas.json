@@ -1,0 +1,14 @@
+{
+  "keyPoints": [
+    "Cloud Quotas shows and adjusts quotas such as GPUs per region, Gemini tokens per minute or endpoint limits.",
+    "Request increases ahead of large training or launches; the Gemini global endpoint can reduce 429 errors.",
+    "PMLE relevance: medium for availability and scaling questions."
+  ],
+  "scenarios": [
+    {
+      "scenario": "A Gemini batch job hits 429 resource exhausted errors in one region.",
+      "solution": "Use the global endpoint or request a quota increase, and add retries with backoff."
+    }
+  ],
+  "commands": []
+}

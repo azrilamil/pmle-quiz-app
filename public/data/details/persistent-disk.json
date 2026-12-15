@@ -1,0 +1,19 @@
+{
+  "keyPoints": [
+    "Persistent Disk provides durable block storage for VMs (pd-balanced, pd-ssd).",
+    "Hyperdisk is the newer family, including Hyperdisk ML for read-heavy model loading.",
+    "PMLE relevance: low."
+  ],
+  "scenarios": [
+    {
+      "scenario": "A training VM needs durable scratch space that survives restarts.",
+      "solution": "Attach a pd-ssd or Hyperdisk volume instead of Local SSD."
+    }
+  ],
+  "commands": [
+    {
+      "description": "Create an SSD persistent disk",
+      "command": "gcloud compute disks create train-data --size=500GB --type=pd-ssd --zone=us-central1-a"
+    }
+  ]
+}

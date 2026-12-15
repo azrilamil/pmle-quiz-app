@@ -1,0 +1,8 @@
+{
+  "keyPoints": [
+    "A fully managed in-memory cache supporting Valkey 7.2 & 9.0, vector search, JSON documents, and custom CA certificates.",
+    "PMLE exam relevance: low. On the PMLE exam, data questions center on BigQuery, Dataflow, Cloud Storage, Pub/Sub and Agent Platform Feature Store rather than this service."
+  ],
+  "scenarios": [],
+  "commands": []
+}

@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /assets/
+Disallow: /data/
+
+Sitemap: https://pmle.azril.io/sitemap.xml

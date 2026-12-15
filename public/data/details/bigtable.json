@@ -1,0 +1,43 @@
+{
+  "keyPoints": [
+    "Wide-column NoSQL database engine designed for high-throughput, single-digit millisecond latency workloads.",
+    "A single cluster node handles up to 10,000 writes per second, scaling capacity linearly as nodes are added.",
+    "Row keys must be designed lexicographically (sorted alphabetically) to balance query loads across nodes and prevent hotspots.",
+    "Key Visualizer diagnostic tool provides visual heatmaps to identify and resolve read-write hotspots in real-time.",
+    "Supports multi-cluster replication across regions, enabling active-active write configurations and seamless failover.",
+    "Optimizes database size using automated garbage collection policies to prune old row versions or expired data.",
+    "Data is stored in sorted SSTables, partitioned dynamically across nodes as tablets scale in size.",
+    "Integrates natively with Apache Spark, Hadoop, and Dataflow pipelines via standard HBase APIs.",
+    "Provides single-digit millisecond latency for reads and writes, making it ideal for financial ticks and IoT streams.",
+    "Does not support transactional SQL queries or joins; tables are flat and key-value based.",
+    "Requires client access to run via gRPC endpoints, optimizing network performance.",
+    "Offers choice of SSD storage for latency-critical apps, or HDD storage for low-cost archive use cases.",
+    "Enables autoscaling policies to dynamically adjust node counts based on CPU utilization and storage load.",
+    "Supports IAM policies to restrict access at the instance, cluster, or table level.",
+    "Backs the Bigtable online serving option of Agent Platform Feature Store for high-throughput feature retrieval.",
+    "Supports backup and restore operations to clone tables across instances or regions.",
+    "Uses column families to group related columns together, optimizing disk read performance.",
+    "Provides detailed client libraries for Java, Python, Go, Node.js, and C++.",
+    "Pricing is based on cluster node count, storage tier capacity, and network data egress."
+  ],
+  "scenarios": [
+    {
+      "scenario": "An IoT gateway is receiving telemetry logs from millions of smart devices. Writes are heavy and must be committed in real-time with sub-10ms latency.",
+      "solution": "Deploy a Cloud Bigtable instance, using SSD storage, and stream logs using Cloud Pub/Sub and a Dataflow write pipeline."
+    },
+    {
+      "scenario": "A Bigtable cluster is experiencing CPU spikes because all read-write operations are targeting row keys that begin with the current date.",
+      "solution": "Analyze the access pattern using Key Visualizer, and change the row key design to prepend a hashed client ID to distribute writes."
+    }
+  ],
+  "commands": [
+    {
+      "description": "Provision a Bigtable instance with 3 SSD nodes in a cluster",
+      "command": "gcloud bigtable instances create prod-bigtable \\\n  --display-name=\"Prod Bigtable\" \\\n  --cluster-storage-type=SSD \\\n  --cluster-config=id=prod-cluster,zone=us-central1-a,nodes=3"
+    },
+    {
+      "description": "List Bigtable instances in the project",
+      "command": "gcloud bigtable instances list"
+    }
+  ]
+}

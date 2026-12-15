@@ -1,0 +1,44 @@
+{
+  "keyPoints": [
+    "Managed Kubernetes environment supporting containerized deployment, horizontal scaling, and automated container health checks.",
+    "GKE Autopilot fully manages nodes, scaling, operating systems, and security boundaries, billing only for running pods.",
+    "GKE Standard leaves the cluster's underlying VM node pools and node configurations under the control of cluster admins.",
+    "Workload Identity maps Kubernetes service accounts directly to IAM service accounts, eliminating service account JSON files.",
+    "Regional Clusters distribute the control plane and worker nodes across three zones in a region, guaranteeing a 99.95% availability SLA.",
+    "Cluster Autoscaler resizes worker node pools dynamically based on scheduling demands and can scale pools to zero when empty.",
+    "Binary Authorization integrates with GKE to block deployment of container images not signed by trusted build keys.",
+    "Horizontal Pod Autoscaler (HPA) adjusts pod replica counts based on CPU utilization or custom monitoring metrics.",
+    "Vertical Pod Autoscaler (VPA) analyzes pod resource consumption and recommends or adjusts container CPU and memory requests.",
+    "Node Auto-Provisioning automatically creates custom node pools with appropriate machine shapes to fit pending pod criteria.",
+    "Container-Optimized OS (COS) is the default, hardened node operating system designed by Google specifically to run containers.",
+    "Kubernetes Network Policies restrict traffic routing between pods, enforcing microsegmentation within the cluster.",
+    "Managed Service for Prometheus collects pod metrics, offering out-of-the-box monitoring and dashboard support.",
+    "Private Clusters isolate nodes from the internet, exposing the control plane endpoint only via private VPC subnets or IAP.",
+    "Multi-Cluster Ingress orchestrates load balancing across GKE clusters deployed across multiple global Google Cloud regions.",
+    "GKE Datapath V2 improves network performance and enforces policy structures using eBPF technology.",
+    "Node Auto-Repair monitors node health and automatically recreates failed VMs to maintain cluster capacity.",
+    "Node Auto-Upgrade automatically patches OS vulnerabilities and upgrades the Kubernetes version on worker nodes.",
+    "Supports local SSDs and persistent disk mounts as PersistentVolumes, managed automatically by CSI storage drivers.",
+    "Supports GPU and TPU node pools, GKE Inference Gateway and Hyperdisk ML for serving and training models at scale."
+  ],
+  "scenarios": [
+    {
+      "scenario": "A development team wants to deploy a modular microservices app on Kubernetes without managing VM configurations, OS patches, or node scaling.",
+      "solution": "Deploy the application workloads to GKE Autopilot, letting Google manage the node lifecycle and billing strictly based on pod resources."
+    },
+    {
+      "scenario": "An enterprise requires that pods running inside a cluster connect securely to BigQuery without storing static JSON credentials in Kubernetes secrets.",
+      "solution": "Enable Workload Identity on GKE, bind the Kubernetes ServiceAccount to an IAM Service Account, and assign the IAM account BigQuery access."
+    }
+  ],
+  "commands": [
+    {
+      "description": "Provision a regional GKE Autopilot cluster inside a specific subnet",
+      "command": "gcloud container clusters create-auto production-cluster \\\n  --region=us-central1 \\\n  --network=prod-vpc \\\n  --subnetwork=us-central1-subnet"
+    },
+    {
+      "description": "Retrieve GKE cluster credentials to configure local kubectl configuration",
+      "command": "gcloud container clusters get-credentials production-cluster \\\n  --region=us-central1"
+    }
+  ]
+}

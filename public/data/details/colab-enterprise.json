@@ -1,0 +1,19 @@
+{
+  "keyPoints": [
+    "Colab Enterprise is the managed, collaborative notebook environment in Agent Platform and BigQuery, with runtimes defined by runtime templates.",
+    "The June 2026 guide names it alongside Agent Platform Workbench for model prototyping (Section 2.2).",
+    "Notebooks are stored and shared with IAM; runtimes can use GPUs, VPC networking and CMEK, and notebooks can be scheduled.",
+    "Choose Colab Enterprise for quick, shareable, zero-setup notebooks; choose Workbench instances for long-lived, customizable JupyterLab VMs."
+  ],
+  "scenarios": [
+    {
+      "scenario": "Analysts want to explore BigQuery data in a notebook with no VM to manage and share the notebook with teammates.",
+      "solution": "Use Colab Enterprise (also available inside BigQuery Studio) with an IAM-governed runtime template."
+    },
+    {
+      "scenario": "A data scientist needs a persistent JupyterLab environment with custom system packages and a GPU that stays configured between sessions.",
+      "solution": "Use an Agent Platform Workbench instance instead of an ephemeral Colab Enterprise runtime."
+    }
+  ],
+  "commands": []
+}
